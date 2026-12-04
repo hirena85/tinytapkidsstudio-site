@@ -89,7 +89,7 @@ GAMES = [
          tags=["Eat or be eaten", "1,000 species"],
          desc="Eat smaller fish, dodge bigger ones and grow from a tiny minnow into a Glow Dragon. Dive deeper into an endless ocean and fill your Fishdex with 1,000 species.",
          shots=3, shot_orient="portrait",
-         shot_alts=["Swimming as a Glow Dragon", "Exploring a sunken wreck", "A minnow near the sunlit surface"]),
+         shot_alts=["An endless ocean of reefs, kelp and open sea", "A giant of the deep swimming past", "The Fishdex, with 1,000 species to find"]),
 ]
 
 STATUS_LABEL = {"review": "In review", "testing": "In testing", "dev": "In development"}
