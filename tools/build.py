@@ -57,7 +57,7 @@ GAMES = [
          desc="23 cozy Christmas games for kids in one snowy town: sleigh rides, snowball fun, gingerbread, cookies, tree decorating and an advent calendar to open every day.",
          shots=3, shot_orient="landscape",
          shot_alts=["Christmas Town Fun title art", "Riding Santa's sleigh over a snowy town", "More than 20 holiday games in one town"]),
-    dict(slug="deep-glow", name="Deep Glow", pkg="com.tinytapkids.deepglow", status="testing", audience="teen",
+    dict(slug="deep-glow", name="Deep Glow", pkg="com.tinytapkids.deepglow", status="live", audience="teen",
          tags=["Free with ads", "Leaderboards"],
          desc="Guide a glowing jellyfish into the abyss. Your light is your life: collect pearls, dodge the dark and dive deeper every time."),
     dict(slug="fudders-ngmi", name="Fudders NGMI", pkg="com.tinytapkids.fuddersngmi", status="live", audience="teen",
@@ -65,12 +65,12 @@ GAMES = [
          desc="Play as the Fudders, a crew of lovable losers, and survive the Hype Army across a bull-market city. Three games, one universe.",
          shots=3, shot_orient="portrait",
          shot_alts=["The Fudders hub with Crybaby ready to play", "Crybaby flooding the street with tears", "The Diamond Hands Colossus boss fight"]),
-    dict(slug="ink-heroes", name="Ink Heroes", pkg="com.tinytapkids.inkheroes", status="testing", audience=None,
+    dict(slug="ink-heroes", name="Ink Heroes", pkg="com.tinytapkids.inkheroes", status="review", audience=None,
          tags=["8 heroes", "300 pages", "Endless mode"],
          desc="Sketchbook heroes vs. the ink spill! Swap between eight doodled heroes on the fly to cross 300 notebook pages, then keep going in Endless mode.",
          shots=3, shot_orient="landscape",
          shot_alts=["Picking a chapter on the Ink Heroes adventure map", "A katana fight across a homework page", "A homework boss finisher"]),
-    dict(slug="stick-city-z", name="Stick City Z: Zombie Heroes", pkg="com.tinytapkids.stickcityz", status="testing", audience="teen",
+    dict(slug="stick-city-z", name="Stick City Z: Zombie Heroes", pkg="com.tinytapkids.stickcityz", status="review", audience="teen",
          tags=["Free with ads"],
          desc="Stickman heroes vs. a zombie city: smash the horde, drive, glide and topple giants. Climb buildings, leap across rooftops and smash it with cartoon ink-splat action.",
          shots=3, shot_orient="landscape",
@@ -80,12 +80,19 @@ GAMES = [
          desc="A story-driven action RPG. Relight the Ember Lantern, ride Burr the Bramblehorn, explore caves full of champions and mimics, and dig up buried treasure across the Vale.",
          shots=3, shot_orient="landscape",
          shot_alts=["Wren promising to relight the Ember Lantern", "Riding Burr the Bramblehorn through the Hollow", "Exploring a cave full of champions and mimics"]),
-    dict(slug="doodle-derby", name="Doodle Derby", pkg="com.tinytapkids.doodlederby", status="dev", audience="kids",
+    dict(slug="doodle-derby", name="Doodle Derby: Build & Battle", pkg="com.tinytapkids.doodlederby", status="testing", audience="teen",
          tags=["Build your cart", "Weekly leagues"],
-         desc="Build a sketchbook cart from dozens of doodled parts, then watch it battle on its own. Bolt on wheels, weapons and gadgets and climb the weekly leagues."),
+         desc="Build a doodle cart from 58 school-supply parts, then watch it battle on its own. Bolt on wheels, weapons and gadgets, take on carts built by other players and climb the weekly leagues.",
+         shots=3, shot_orient="landscape",
+         shot_alts=["Building a doodle cart in the garage", "A cart fighting on its own", "Battling a cart built by another player in the Arena"]),
+    dict(slug="glowfin", name="Glowfin: Endless Ocean", pkg="com.tinytapkids.glowfin", status="dev", audience="teen",
+         tags=["Eat or be eaten", "1,000 species"],
+         desc="Eat smaller fish, dodge bigger ones and grow from a tiny minnow into a Glow Dragon. Dive deeper into an endless ocean and fill your Fishdex with 1,000 species.",
+         shots=3, shot_orient="portrait",
+         shot_alts=["Swimming as a Glow Dragon", "Exploring a sunken wreck", "A minnow near the sunlit surface"]),
 ]
 
-STATUS_LABEL = {"testing": "In testing", "dev": "In development"}
+STATUS_LABEL = {"review": "In review", "testing": "In testing", "dev": "In development"}
 AUDIENCE_LABEL = {"kids": ("For kids", "kids"), "teen": ("Ages 13+", "teen")}
 
 # Existing per-app policies (relative to the GPlay Games folder) -> republished at /privacy/<slug>/
