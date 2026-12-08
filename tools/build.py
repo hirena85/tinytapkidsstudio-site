@@ -85,11 +85,11 @@ GAMES = [
          desc="Build a doodle cart from 58 school-supply parts, then watch it battle on its own. Bolt on wheels, weapons and gadgets, take on carts built by other players and climb the weekly leagues.",
          shots=3, shot_orient="landscape",
          shot_alts=["Building a doodle cart in the garage", "A cart fighting on its own", "Battling a cart built by another player in the Arena"]),
-    dict(slug="glowfin", name="Glowfin: Endless Ocean", pkg="com.tinytapkids.glowfin", status="dev", audience="teen",
+    dict(slug="glowfin", name="Glowfin: Into the Deep", pkg="com.tinytapkids.glowfin", status="dev", audience="teen",
          tags=["Eat or be eaten", "1,000 species"],
-         desc="Eat smaller fish, dodge bigger ones and grow from a tiny minnow into a Glow Dragon. Dive deeper into an endless ocean and fill your Fishdex with 1,000 species.",
+         desc="Eat smaller fish, dodge bigger ones and grow from a tiny minnow into a Glow Dragon. Dive deeper into a vast ocean and fill your Fishdex with 1,000 species.",
          shots=3, shot_orient="portrait",
-         shot_alts=["An endless ocean of reefs, kelp and open sea", "A giant of the deep swimming past", "The Fishdex, with 1,000 species to find"]),
+         shot_alts=["A whole ocean of reefs, kelp and open sea", "A giant of the deep swimming past", "The Fishdex, with 1,000 species to find"]),
 ]
 
 STATUS_LABEL = {"review": "In review", "testing": "In testing", "dev": "In development"}
