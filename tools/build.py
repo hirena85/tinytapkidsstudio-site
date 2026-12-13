@@ -80,7 +80,7 @@ GAMES = [
          desc="A story-driven action RPG. Relight the Ember Lantern, ride Burr the Bramblehorn, explore caves full of champions and mimics, and dig up buried treasure across the Vale.",
          shots=3, shot_orient="landscape",
          shot_alts=["Wren promising to relight the Ember Lantern", "Riding Burr the Bramblehorn through the Hollow", "Exploring a cave full of champions and mimics"]),
-    dict(slug="doodle-derby", name="Doodle Derby: Build & Battle", pkg="com.tinytapkids.doodlederby", status="testing", audience="teen",
+    dict(slug="doodle-derby", name="Doodle Derby: Build & Battle", pkg="com.tinytapkids.doodlederby", status="live", audience="teen",
          tags=["Build your cart", "Weekly leagues"],
          desc="Build a doodle cart from 58 school-supply parts, then watch it battle on its own. Bolt on wheels, weapons and gadgets, take on carts built by other players and climb the weekly leagues.",
          shots=3, shot_orient="landscape",
