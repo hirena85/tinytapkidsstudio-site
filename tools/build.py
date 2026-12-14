@@ -187,6 +187,7 @@ PRIVACY_PAGES = {
     "kaiju-rampage", "brick-blast-rocket", "kids-fun-games", "dino-smash-city",
     "christmas-town-fun", "deep-glow", "ink-heroes", "stick-city-z",
     "fudders-ngmi", "lanternwisp", "doodle-derby", "glowfin", "gravity-bowl", "orbit-bowl",
+    "cosmo-courier",
 }
 
 
