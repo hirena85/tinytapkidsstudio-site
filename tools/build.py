@@ -192,7 +192,7 @@ def page(title, desc, body, depth=0, canonical=""):
   <div class="wrap">
     <div>
       <p><strong style="color:#fff">{STUDIO}</strong> · Small taps, big adventures.</p>
-      <p>© {YEAR} {STUDIO}. All rights reserved.</p>
+      <p>© {YEAR} {STUDIO} LLC. All rights reserved.</p>
     </div>
     <div>
       <p><a href="{root}privacy/">Privacy policy</a> · <a href="mailto:{CONTACT}">{CONTACT}</a></p>
