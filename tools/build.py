@@ -74,7 +74,7 @@ GAMES = [
          desc="A rocket-powered brick breaker with 4 worlds, 42 levels, boss battles, Endless mode and a Daily Challenge.",
          shot_size=(640, 1138), shots=["Aiming at candy bricks", "A fiery brick level", "A rainbow wall of bricks", "Backup arriving", "The rocket shop", "The world map"]),
     dict(slug="orbit-bowl", name="Orbit Bowl: Planet Merge", pkg="com.tinytapkids.gravitybowl", status="testing",
-         genre="Merge puzzle", installs="", trailer="",
+         genre="Merge puzzle", installs="", trailer="2L-qpsWTDg8",
          line="Merge planets until you make a black hole.",
          desc="Drop space objects into a glass bowl and merge them. Every piece has its own gravity, so piles lean, clump and swirl.",
          shot_size=(640, 1138), shots=["Smiling planets piling up in a bowl", "Making a black hole", "Hitting the sun for bonus points", "A combo with Saturn", "The home screen with every mode", "The galaxy map"]),
