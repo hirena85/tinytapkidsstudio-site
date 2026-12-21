@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tiny Tap Kids Studio: kid-friendly mobile games</title>
-<meta name="description" content="Tiny Tap Kids Studio makes bright, friendly mobile games: Kids Fun Games, Dino Smash City, Kaiju Rampage, Brick Blast Rocket, Ink Heroes, Stick City Z and more.">
+<title>Tiny Tap Kids Studio: mobile games for kids, teens and grown-ups</title>
+<meta name="description" content="Mobile games from Tiny Tap Kids Studio: Stick City Z, Ink Heroes, Deep Glow, Kaiju Rampage, Kids Fun Games, Dino Smash City and more. Watch the trailers and get them on Google Play.">
 <link rel="canonical" href="https://tinytapkidsstudio.com/">
-<meta property="og:title" content="Tiny Tap Kids Studio: kid-friendly mobile games">
-<meta property="og:description" content="Tiny Tap Kids Studio makes bright, friendly mobile games: Kids Fun Games, Dino Smash City, Kaiju Rampage, Brick Blast Rocket, Ink Heroes, Stick City Z and more.">
+<meta property="og:title" content="Tiny Tap Kids Studio: mobile games for kids, teens and grown-ups">
+<meta property="og:description" content="Mobile games from Tiny Tap Kids Studio: Stick City Z, Ink Heroes, Deep Glow, Kaiju Rampage, Kids Fun Games, Dino Smash City and more. Watch the trailers and get them on Google Play.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tinytapkidsstudio.com/">
 <meta property="og:image" content="https://tinytapkidsstudio.com/img/social.jpg">
@@ -15,7 +15,8 @@
 <meta name="theme-color" content="#0b1030">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="favicon-180.png">
-<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/home.css">
+<link rel="preload" href="fonts/RussoOne-Regular.ttf" as="font" type="font/ttf" crossorigin>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -23,278 +24,202 @@
   <div class="wrap">
     <a class="brand" href="./"><img src="favicon-180.png" alt="" width="40" height="40">Tiny Tap Kids Studio</a>
     <nav class="nav" aria-label="Main">
-      <a href="#games">Games</a>
-      <a href="#about">About</a>
+      <a href="#top">Top games</a>
+      <a href="#older">Ages 13+</a>
+      <a href="#kids">Kids</a>
       <a href="privacy/">Privacy</a>
       <a href="#contact">Contact</a>
     </nav>
   </div>
 </header>
 <main id="main">
-<section class="hero">
+<section class="hero" id="top">
   <div class="wrap">
-    <div>
-      <p class="kicker" style="color:var(--yellow)">Indie game studio</p>
-      <h1>Small taps.<br><span>Big adventures.</span></h1>
-      <p class="lead">Tiny Tap Kids Studio makes bright, friendly mobile games for Android, with iPhone and iPad on the way: gentle play boxes for little kids, and action games for older players.</p>
-      <div class="cta">
-        <a class="btn btn-yellow" href="#games">See our games</a>
-        <a class="btn btn-ghost" href="privacy/">For parents</a>
+    <h1>Small taps. <span>Big adventures.</span></h1>
+    <p class="lead">Mobile games from a tiny independent studio. These are the four people play most.</p>
+    <div class="stage" id="games">
+      <div>
+        <div class="slide" data-i="0">
+          <img class="key" src="img/key/stick-city-z.webp" alt="Stick City Z artwork" width="1024" height="500">
+          <div class="cap"><div><h2>Stick City Z</h2><p>Stickman heroes vs. a zombie city.</p><span class="chips"><span class="chip kind">Zombie brawler</span><span class="chip">10K+ installs</span><span class="chip">iPhone: in review</span></span></div>
+          <div class="btns"><button class="btn yellow" data-game="stick-city-z" data-play="1" aria-label="Watch the Stick City Z trailer">▶ Watch trailer</button><span class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=com.tinytapkids.stickcityz" target="_blank" rel="noopener" aria-label="Get Stick City Z on Google Play"><svg viewBox="0 0 24 26" aria-hidden="true"><path fill="#00d7fe" d="M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z"/><path fill="#ffce00" d="m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z"/><path fill="#ff3a44" d="M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z"/><path fill="#00f076" d="M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z"/></svg><span><small>Get it on</small>Google Play</span></a></span></div></div>
+        </div>
+        <div class="slide" data-i="1" hidden>
+          <img class="key" src="img/key/ink-heroes.webp" alt="Ink Heroes artwork" width="1024" height="500" loading="lazy">
+          <div class="cap"><div><h2>Ink Heroes</h2><p>Eight doodled heroes against the ink spill.</p><span class="chips"><span class="chip kind">Side-scroller</span><span class="chip">10K+ installs</span><span class="chip">iPhone: in review</span></span></div>
+          <div class="btns"><button class="btn yellow" data-game="ink-heroes" data-play="1" aria-label="Watch the Ink Heroes trailer">▶ Watch trailer</button><span class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=com.tinytapkids.inkheroes" target="_blank" rel="noopener" aria-label="Get Ink Heroes on Google Play"><svg viewBox="0 0 24 26" aria-hidden="true"><path fill="#00d7fe" d="M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z"/><path fill="#ffce00" d="m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z"/><path fill="#ff3a44" d="M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z"/><path fill="#00f076" d="M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z"/></svg><span><small>Get it on</small>Google Play</span></a></span></div></div>
+        </div>
+        <div class="slide" data-i="2" hidden>
+          <img class="key" src="img/key/deep-glow.webp" alt="Deep Glow artwork" width="1024" height="500" loading="lazy">
+          <div class="cap"><div><h2>Deep Glow</h2><p>Your light is your life. How deep can you go?</p><span class="chips"><span class="chip kind">Ocean dive</span><span class="chip">10K+ installs</span><span class="chip">iPhone: in review</span></span></div>
+          <div class="btns"><button class="btn yellow" data-game="deep-glow" data-play="1" aria-label="Watch the Deep Glow trailer">▶ Watch trailer</button><span class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=com.tinytapkids.deepglow" target="_blank" rel="noopener" aria-label="Get Deep Glow on Google Play"><svg viewBox="0 0 24 26" aria-hidden="true"><path fill="#00d7fe" d="M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z"/><path fill="#ffce00" d="m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z"/><path fill="#ff3a44" d="M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z"/><path fill="#00f076" d="M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z"/></svg><span><small>Get it on</small>Google Play</span></a></span></div></div>
+        </div>
+        <div class="slide" data-i="3" hidden>
+          <img class="key" src="img/key/kaiju-rampage.webp" alt="Kaiju Rampage artwork" width="1024" height="500" loading="lazy">
+          <div class="cap"><div><h2>Kaiju Rampage</h2><p>Become the kaiju. Stomp the city.</p><span class="chips"><span class="chip kind">Monster roguelite</span><span class="chip">5K+ installs</span></span></div>
+          <div class="btns"><button class="btn yellow" data-game="kaiju-rampage" data-play="1" aria-label="Watch the Kaiju Rampage trailer">▶ Watch trailer</button><span class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=com.tinytapkids.kaijurampage" target="_blank" rel="noopener" aria-label="Get Kaiju Rampage on Google Play"><svg viewBox="0 0 24 26" aria-hidden="true"><path fill="#00d7fe" d="M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z"/><path fill="#ffce00" d="m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z"/><path fill="#ff3a44" d="M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z"/><path fill="#00f076" d="M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z"/></svg><span><small>Get it on</small>Google Play</span></a></span></div></div>
+        </div>
       </div>
-      <div class="hero-stats">
-        <div><b>10</b><span>On Google Play</span></div>
-        <div><b>4</b><span>Coming soon</span></div>
+      <div class="thumbs" role="group" aria-label="Top games">
+        <button class="thumb" data-i="0" aria-pressed="true"><img src="img/stick-city-z-icon.webp" alt="" width="64" height="64"><span>Stick City Z</span></button>
+        <button class="thumb" data-i="1" aria-pressed="false"><img src="img/ink-heroes-icon.webp" alt="" width="64" height="64"><span>Ink Heroes</span></button>
+        <button class="thumb" data-i="2" aria-pressed="false"><img src="img/deep-glow-icon.webp" alt="" width="64" height="64"><span>Deep Glow</span></button>
+        <button class="thumb" data-i="3" aria-pressed="false"><img src="img/kaiju-rampage-icon.webp" alt="" width="64" height="64"><span>Kaiju Rampage</span></button>
       </div>
     </div>
-    <img class="hero-logo" src="img/logo.webp" alt="Tiny Tap Kids Studio logo" width="640" height="640">
   </div>
 </section>
 
-<section id="games">
+<section class="group older" id="older">
   <div class="wrap">
-    <div class="section-head">
-      <div>
-        <p class="kicker">Our games</p>
-        <h2>Find your next game</h2>
-        <p class="sub">Pick a category. Every card says who the game is made for and where you can get it.</p>
-      </div>
+    <div class="ghead"><span class="age">13+</span><div><h2>For teens and grown-ups</h2><p>Free to play. Tap any game for its trailer and screenshots.</p></div></div>
+    <div class="tabs" role="group" aria-label="Game type">
+      <button class="tab" data-f="all" aria-pressed="true">All types</button>
+      <button class="tab" data-f="action" aria-pressed="false">Action &amp; battle</button>
+      <button class="tab" data-f="arcade" aria-pressed="false">Arcade &amp; puzzle</button>
+      <button class="tab" data-f="adventure" aria-pressed="false">Ocean &amp; adventure</button>
+      <button class="tab" data-f="soon" aria-pressed="false">Coming soon</button>
     </div>
+    <section class="type" data-type="action" id="action">
+      <h3>Action &amp; battle</h3>
+      <p>Zombies, giant monsters and doodled heroes.</p>
+      <div class="grid">
+        <article class="card" data-soon="0">
+          <button class="open" data-game="stick-city-z" aria-label="Stick City Z: trailer and screenshots">
+            <span class="art"><img src="img/key/stick-city-z.webp" alt="" width="1024" height="500" loading="lazy"><span class="has-trailer">▶ Trailer</span></span>
+            <span class="info"><img class="ico" src="img/stick-city-z-icon.webp" alt="" width="56" height="56" loading="lazy"><span><strong>Stick City Z</strong><em>Stickman heroes vs. a zombie city.</em></span></span>
+          </button>
+          <div class="foot"><span class="chips"><span class="chip kind">Zombie brawler</span><span class="chip">10K+ installs</span><span class="chip">iPhone: in review</span></span><span class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=com.tinytapkids.stickcityz" target="_blank" rel="noopener" aria-label="Get Stick City Z on Google Play"><svg viewBox="0 0 24 26" aria-hidden="true"><path fill="#00d7fe" d="M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z"/><path fill="#ffce00" d="m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z"/><path fill="#ff3a44" d="M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z"/><path fill="#00f076" d="M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z"/></svg><span><small>Get it on</small>Google Play</span></a></span></div>
+        </article>
+        <article class="card" data-soon="0">
+          <button class="open" data-game="kaiju-rampage" aria-label="Kaiju Rampage: trailer and screenshots">
+            <span class="art"><img src="img/key/kaiju-rampage.webp" alt="" width="1024" height="500" loading="lazy"><span class="has-trailer">▶ Trailer</span></span>
+            <span class="info"><img class="ico" src="img/kaiju-rampage-icon.webp" alt="" width="56" height="56" loading="lazy"><span><strong>Kaiju Rampage</strong><em>Become the kaiju. Stomp the city.</em></span></span>
+          </button>
+          <div class="foot"><span class="chips"><span class="chip kind">Monster roguelite</span><span class="chip">5K+ installs</span></span><span class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=com.tinytapkids.kaijurampage" target="_blank" rel="noopener" aria-label="Get Kaiju Rampage on Google Play"><svg viewBox="0 0 24 26" aria-hidden="true"><path fill="#00d7fe" d="M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z"/><path fill="#ffce00" d="m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z"/><path fill="#ff3a44" d="M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z"/><path fill="#00f076" d="M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z"/></svg><span><small>Get it on</small>Google Play</span></a></span></div>
+        </article>
+        <article class="card" data-soon="0">
+          <button class="open" data-game="ink-heroes" aria-label="Ink Heroes: trailer and screenshots">
+            <span class="art"><img src="img/key/ink-heroes.webp" alt="" width="1024" height="500" loading="lazy"><span class="has-trailer">▶ Trailer</span></span>
+            <span class="info"><img class="ico" src="img/ink-heroes-icon.webp" alt="" width="56" height="56" loading="lazy"><span><strong>Ink Heroes</strong><em>Eight doodled heroes against the ink spill.</em></span></span>
+          </button>
+          <div class="foot"><span class="chips"><span class="chip kind">Side-scroller</span><span class="chip">10K+ installs</span><span class="chip">iPhone: in review</span></span><span class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=com.tinytapkids.inkheroes" target="_blank" rel="noopener" aria-label="Get Ink Heroes on Google Play"><svg viewBox="0 0 24 26" aria-hidden="true"><path fill="#00d7fe" d="M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z"/><path fill="#ffce00" d="m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z"/><path fill="#ff3a44" d="M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z"/><path fill="#00f076" d="M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z"/></svg><span><small>Get it on</small>Google Play</span></a></span></div>
+        </article>
+        <article class="card" data-soon="0">
+          <button class="open" data-game="fudders-ngmi" aria-label="Fudders NGMI: trailer and screenshots">
+            <span class="art"><img src="img/key/fudders-ngmi.webp" alt="" width="1024" height="500" loading="lazy"><span class="has-trailer">▶ Trailer</span></span>
+            <span class="info"><img class="ico" src="img/fudders-ngmi-icon.webp" alt="" width="56" height="56" loading="lazy"><span><strong>Fudders NGMI</strong><em>Three crypto parody games in one.</em></span></span>
+          </button>
+          <div class="foot"><span class="chips"><span class="chip kind">Parody action</span></span><span class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=com.tinytapkids.fuddersngmi" target="_blank" rel="noopener" aria-label="Get Fudders NGMI on Google Play"><svg viewBox="0 0 24 26" aria-hidden="true"><path fill="#00d7fe" d="M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z"/><path fill="#ffce00" d="m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z"/><path fill="#ff3a44" d="M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z"/><path fill="#00f076" d="M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z"/></svg><span><small>Get it on</small>Google Play</span></a></span></div>
+        </article>
+        <article class="card" data-soon="0">
+          <button class="open" data-game="doodle-derby" aria-label="Doodle Derby: Build &amp; Battle: trailer and screenshots">
+            <span class="art"><img src="img/key/doodle-derby.webp" alt="" width="1024" height="500" loading="lazy"><span class="has-trailer">▶ Trailer</span></span>
+            <span class="info"><img class="ico" src="img/doodle-derby-icon.webp" alt="" width="56" height="56" loading="lazy"><span><strong>Doodle Derby: Build &amp; Battle</strong><em>Build a doodle cart, then watch it fight.</em></span></span>
+          </button>
+          <div class="foot"><span class="chips"><span class="chip kind">Build &amp; battle</span><span class="chip">iPhone: in review</span></span><span class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=com.tinytapkids.doodlederby" target="_blank" rel="noopener" aria-label="Get Doodle Derby: Build &amp; Battle on Google Play"><svg viewBox="0 0 24 26" aria-hidden="true"><path fill="#00d7fe" d="M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z"/><path fill="#ffce00" d="m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z"/><path fill="#ff3a44" d="M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z"/><path fill="#00f076" d="M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z"/></svg><span><small>Get it on</small>Google Play</span></a></span></div>
+        </article>
+      </div>
+    </section>
+    <section class="type" data-type="arcade" id="arcade">
+      <h3>Arcade &amp; puzzle</h3>
+      <p>Quick to start, hard to put down.</p>
+      <div class="grid">
+        <article class="card" data-soon="0">
+          <button class="open" data-game="brick-blast-rocket" aria-label="Brick Blast Rocket: trailer and screenshots">
+            <span class="art"><img src="img/key/brick-blast-rocket.webp" alt="" width="1024" height="500" loading="lazy"></span>
+            <span class="info"><img class="ico" src="img/brick-blast-rocket-icon.webp" alt="" width="56" height="56" loading="lazy"><span><strong>Brick Blast Rocket</strong><em>Aim, shoot and smash candy bricks in space.</em></span></span>
+          </button>
+          <div class="foot"><span class="chips"><span class="chip kind">Brick breaker</span></span><span class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=com.tinytapkids.brickblast" target="_blank" rel="noopener" aria-label="Get Brick Blast Rocket on Google Play"><svg viewBox="0 0 24 26" aria-hidden="true"><path fill="#00d7fe" d="M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z"/><path fill="#ffce00" d="m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z"/><path fill="#ff3a44" d="M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z"/><path fill="#00f076" d="M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z"/></svg><span><small>Get it on</small>Google Play</span></a></span></div>
+        </article>
+        <article class="card" data-soon="1">
+          <button class="open" data-game="orbit-bowl" aria-label="Orbit Bowl: Planet Merge: trailer and screenshots">
+            <span class="art"><img src="img/key/orbit-bowl.webp" alt="" width="1024" height="500" loading="lazy"></span>
+            <span class="info"><img class="ico" src="img/orbit-bowl-icon.webp" alt="" width="56" height="56" loading="lazy"><span><strong>Orbit Bowl: Planet Merge</strong><em>Merge planets until you make a black hole.</em></span></span>
+          </button>
+          <div class="foot"><span class="chips"><span class="chip kind">Merge puzzle</span><span class="chip soon">In testing</span></span><span class="stores"><span class="store soon"><svg viewBox="0 0 24 26" aria-hidden="true"><path fill="#00d7fe" d="M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z"/><path fill="#ffce00" d="m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z"/><path fill="#ff3a44" d="M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z"/><path fill="#00f076" d="M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z"/></svg><span><small>Coming soon to</small>Google Play</span></span></span></div>
+        </article>
+        <article class="card" data-soon="1">
+          <button class="open" data-game="cosmo-courier" aria-label="Cosmo Courier: Deep Drift: trailer and screenshots">
+            <span class="art"><img src="img/key/cosmo-courier.webp" alt="" width="1024" height="500" loading="lazy"><span class="has-trailer">▶ Trailer</span></span>
+            <span class="info"><img class="ico" src="img/cosmo-courier-icon.webp" alt="" width="56" height="56" loading="lazy"><span><strong>Cosmo Courier: Deep Drift</strong><em>How far from home can you drift?</em></span></span>
+          </button>
+          <div class="foot"><span class="chips"><span class="chip kind">Space arcade</span><span class="chip soon">In testing</span></span><span class="stores"><span class="store soon"><svg viewBox="0 0 24 26" aria-hidden="true"><path fill="#00d7fe" d="M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z"/><path fill="#ffce00" d="m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z"/><path fill="#ff3a44" d="M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z"/><path fill="#00f076" d="M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z"/></svg><span><small>Coming soon to</small>Google Play</span></span></span></div>
+        </article>
+      </div>
+    </section>
+    <section class="type" data-type="adventure" id="adventure">
+      <h3>Ocean &amp; adventure</h3>
+      <p>Deep water and big worlds to get lost in.</p>
+      <div class="grid">
+        <article class="card" data-soon="0">
+          <button class="open" data-game="deep-glow" aria-label="Deep Glow: trailer and screenshots">
+            <span class="art"><img src="img/key/deep-glow.webp" alt="" width="1024" height="500" loading="lazy"><span class="has-trailer">▶ Trailer</span></span>
+            <span class="info"><img class="ico" src="img/deep-glow-icon.webp" alt="" width="56" height="56" loading="lazy"><span><strong>Deep Glow</strong><em>Your light is your life. How deep can you go?</em></span></span>
+          </button>
+          <div class="foot"><span class="chips"><span class="chip kind">Ocean dive</span><span class="chip">10K+ installs</span><span class="chip">iPhone: in review</span></span><span class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=com.tinytapkids.deepglow" target="_blank" rel="noopener" aria-label="Get Deep Glow on Google Play"><svg viewBox="0 0 24 26" aria-hidden="true"><path fill="#00d7fe" d="M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z"/><path fill="#ffce00" d="m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z"/><path fill="#ff3a44" d="M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z"/><path fill="#00f076" d="M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z"/></svg><span><small>Get it on</small>Google Play</span></a></span></div>
+        </article>
+        <article class="card" data-soon="1">
+          <button class="open" data-game="glowfin" aria-label="Glowfin: Into the Deep: trailer and screenshots">
+            <span class="art"><img src="img/key/glowfin.webp" alt="" width="1024" height="500" loading="lazy"><span class="has-trailer">▶ Trailer</span></span>
+            <span class="info"><img class="ico" src="img/glowfin-icon.webp" alt="" width="56" height="56" loading="lazy"><span><strong>Glowfin: Into the Deep</strong><em>Start as a minnow. Become a Glow Dragon.</em></span></span>
+          </button>
+          <div class="foot"><span class="chips"><span class="chip kind">Eat &amp; grow</span><span class="chip soon">In testing</span></span><span class="stores"><span class="store soon"><svg viewBox="0 0 24 26" aria-hidden="true"><path fill="#00d7fe" d="M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z"/><path fill="#ffce00" d="m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z"/><path fill="#ff3a44" d="M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z"/><path fill="#00f076" d="M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z"/></svg><span><small>Coming soon to</small>Google Play</span></span></span></div>
+        </article>
+        <article class="card" data-soon="1">
+          <button class="open" data-game="lanternwisp" aria-label="Lanternwisp: The Ember Vale: trailer and screenshots">
+            <span class="art"><img src="img/key/lanternwisp.webp" alt="" width="1024" height="500" loading="lazy"></span>
+            <span class="info"><img class="ico" src="img/lanternwisp-icon.webp" alt="" width="56" height="56" loading="lazy"><span><strong>Lanternwisp: The Ember Vale</strong><em>Relight the Ember Lantern.</em></span></span>
+          </button>
+          <div class="foot"><span class="chips"><span class="chip kind">Story RPG</span><span class="chip soon">In testing</span></span><span class="stores"><span class="store soon"><svg viewBox="0 0 24 26" aria-hidden="true"><path fill="#00d7fe" d="M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z"/><path fill="#ffce00" d="m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z"/><path fill="#ff3a44" d="M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z"/><path fill="#00f076" d="M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z"/></svg><span><small>Coming soon to</small>Google Play</span></span></span></div>
+        </article>
+      </div>
+    </section>
+  </div>
+</section>
 
-    <nav class="tabs" aria-label="Game categories">
-      <a class="tab" href="#games" data-tab="all" aria-current="true">All games <b>14</b></a>
-      <a class="tab" href="#kids" data-tab="kids">For kids <b>3</b></a>
-      <a class="tab" href="#action" data-tab="action">Action <b>5</b></a>
-      <a class="tab" href="#arcade" data-tab="arcade">Arcade <b>3</b></a>
-      <a class="tab" href="#adventure" data-tab="adventure">Adventure <b>3</b></a>
-      <a class="tab" href="#games" data-tab="ios">iPhone &amp; iPad <b>3</b></a>
-      <a class="tab" href="#games" data-tab="soon">Coming soon <b>4</b></a>
-    </nav>
-    <p class="tab-note" id="tab-note" role="status"></p>
-
-    <div class="category" id="kids">
-      <h3 class="group-title"><span class="cat-emoji" aria-hidden="true">🧸</span>For little kids</h3>
-      <p class="cat-blurb">Made for young children. No ads, no tracking, and any purchase sits behind a parent check.</p>
-      <div class="grid">
-      <article class="card" id="dino-smash-city" data-groups="">
-        <div class="body">
-          <div class="title-row">
-            <img class="icon" src="img/dino-smash-city-icon.webp" alt="Dino Smash City app icon" width="72" height="72" loading="eager">
-            <h3>Dino Smash City</h3>
-          </div>
-          <div class="tags"><span class="tag kids">For kids</span><span class="tag">No ads</span></div>
-          <div class="shots landscape"><img src="img/shots/dino-smash-city-1.webp" alt="Kicking a stack of crates as a T. rex" width="1080" height="608" loading="eager" decoding="async"><img src="img/shots/dino-smash-city-2.webp" alt="Going giant in the toy city" width="1080" height="608" loading="eager" decoding="async"><img src="img/shots/dino-smash-city-3.webp" alt="Dressing up the dinos" width="1080" height="608" loading="eager" decoding="async"></div>
-          <p>Go GIANT! Stomp around a toy city as a friendly dino: kick, grab, go bowling, pop barrels, dress up your dinos and collect stickers.</p>
-          <div class="actions"><div class="stores"><a class="play" href="https://play.google.com/store/apps/details?id=com.tinytapkids.dinosmash" target="_blank" rel="noopener" aria-label="Get Dino Smash City on Google Play"><svg viewBox="0 0 24 26" aria-hidden="true"><path fill="#00d7fe" d="M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z"/><path fill="#ffce00" d="m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z"/><path fill="#ff3a44" d="M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z"/><path fill="#00f076" d="M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z"/></svg><span><small>Get it on</small><strong>Google Play</strong></span></a></div><a class="small" href="privacy/dino-smash-city/">Privacy policy</a></div>
-        </div>
-      </article>
-      <article class="card" id="christmas-town-fun" data-groups="">
-        <div class="body">
-          <div class="title-row">
-            <img class="icon" src="img/christmas-town-fun-icon.webp" alt="Christmas Town Fun app icon" width="72" height="72" loading="eager">
-            <h3>Christmas Town Fun</h3>
-          </div>
-          <div class="tags"><span class="tag kids">For kids</span><span class="tag">No ads</span><span class="tag">Advent calendar</span></div>
-          <div class="shots landscape"><img src="img/shots/christmas-town-fun-1.webp" alt="Christmas Town Fun title art" width="1080" height="608" loading="eager" decoding="async"><img src="img/shots/christmas-town-fun-2.webp" alt="Riding Santa&#x27;s sleigh over a snowy town" width="1080" height="608" loading="eager" decoding="async"><img src="img/shots/christmas-town-fun-3.webp" alt="More than 20 holiday games in one town" width="1080" height="608" loading="eager" decoding="async"></div>
-          <p>23 cozy Christmas games for kids in one snowy town: sleigh rides, snowball fun, gingerbread, cookies, tree decorating and an advent calendar to open every day.</p>
-          <div class="actions"><div class="stores"><a class="play" href="https://play.google.com/store/apps/details?id=com.tinytapkids.christmastownfun" target="_blank" rel="noopener" aria-label="Get Christmas Town Fun on Google Play"><svg viewBox="0 0 24 26" aria-hidden="true"><path fill="#00d7fe" d="M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z"/><path fill="#ffce00" d="m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z"/><path fill="#ff3a44" d="M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z"/><path fill="#00f076" d="M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z"/></svg><span><small>Get it on</small><strong>Google Play</strong></span></a></div><a class="small" href="privacy/christmas-town-fun/">Privacy policy</a></div>
-        </div>
-      </article>
-      <article class="card" id="kids-fun-games" data-groups="">
-        <div class="body">
-          <div class="title-row">
-            <img class="icon" src="img/kids-fun-games-icon.webp" alt="Kids Fun Games app icon" width="72" height="72" loading="eager">
-            <h3>Kids Fun Games</h3>
-          </div>
-          <div class="tags"><span class="tag kids">For kids</span><span class="tag">No ads</span><span class="tag">Optional contribution</span></div>
-          <div class="shots portrait"><img src="img/shots/kids-fun-games-1.webp" alt="The Kids Fun Games home screen, with every game unlocked" width="608" height="1080" loading="eager" decoding="async"><img src="img/shots/kids-fun-games-2.webp" alt="Dig and Build, a 3D sandbox for little kids" width="608" height="1080" loading="eager" decoding="async"><img src="img/shots/kids-fun-games-3.webp" alt="Driving 3D toy trains" width="608" height="1080" loading="eager" decoding="async"></div>
-          <p>13 fun games in one app for little ones: dig and build, wash things clean, play with 3D toy trains, feed the monster, splash in a bubble bath, build words, fill a UFO sticker book, draw and trace. Every game is open to everyone.</p>
-          <div class="actions"><div class="stores"><a class="play" href="https://play.google.com/store/apps/details?id=com.tinytapkids.kidsgames" target="_blank" rel="noopener" aria-label="Get Kids Fun Games on Google Play"><svg viewBox="0 0 24 26" aria-hidden="true"><path fill="#00d7fe" d="M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z"/><path fill="#ffce00" d="m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z"/><path fill="#ff3a44" d="M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z"/><path fill="#00f076" d="M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z"/></svg><span><small>Get it on</small><strong>Google Play</strong></span></a></div><a class="small" href="privacy/kids-fun-games/">Privacy policy</a></div>
-        </div>
-      </article>
-      </div>
-    </div>
-    <div class="category" id="action">
-      <h3 class="group-title"><span class="cat-emoji" aria-hidden="true">💥</span>Action &amp; battle</h3>
-      <p class="cat-blurb">Giant monsters, zombies and doodled heroes. For players aged 13 and over.</p>
-      <div class="grid">
-      <article class="card" id="kaiju-rampage" data-groups="">
-        <div class="body">
-          <div class="title-row">
-            <img class="icon" src="img/kaiju-rampage-icon.webp" alt="Kaiju Rampage app icon" width="72" height="72" loading="eager">
-            <h3>Kaiju Rampage</h3>
-          </div>
-          <div class="tags"><span class="tag teen">Ages 13+</span><span class="tag">Free with ads</span><span class="tag">Optional purchases</span></div>
-          <div class="shots portrait"><img src="img/shots/kaiju-rampage-1.webp" alt="Becoming the kaiju and stomping the city" width="608" height="1080" loading="eager" decoding="async"><img src="img/shots/kaiju-rampage-2.webp" alt="Fighting a giant boss" width="608" height="1080" loading="eager" decoding="async"><img src="img/shots/kaiju-rampage-3.webp" alt="Smashing the army in the city streets" width="608" height="1080" loading="eager" decoding="async"></div>
-          <p>Stomp the city, survive the army and beat giant bosses. Become the kaiju! A one-thumb monster roguelite with upgrades, new monsters and a Titan Mech to topple.</p>
-          <div class="actions"><div class="stores"><a class="play" href="https://play.google.com/store/apps/details?id=com.tinytapkids.kaijurampage" target="_blank" rel="noopener" aria-label="Get Kaiju Rampage on Google Play"><svg viewBox="0 0 24 26" aria-hidden="true"><path fill="#00d7fe" d="M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z"/><path fill="#ffce00" d="m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z"/><path fill="#ff3a44" d="M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z"/><path fill="#00f076" d="M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z"/></svg><span><small>Get it on</small><strong>Google Play</strong></span></a></div><a class="small" href="privacy/kaiju-rampage/">Privacy policy</a></div>
-        </div>
-      </article>
-      <article class="card" id="fudders-ngmi" data-groups="">
-        <div class="body">
-          <div class="title-row">
-            <img class="icon" src="img/fudders-ngmi-icon.webp" alt="Fudders NGMI app icon" width="72" height="72" loading="eager">
-            <h3>Fudders NGMI</h3>
-          </div>
-          <div class="tags"><span class="tag teen">Ages 13+</span><span class="tag">Free with ads</span><span class="tag">3 games, 1 universe</span></div>
-          <div class="shots portrait"><img src="img/shots/fudders-ngmi-1.webp" alt="The Fudders hub with Crybaby ready to play" width="608" height="1080" loading="eager" decoding="async"><img src="img/shots/fudders-ngmi-2.webp" alt="Crybaby flooding the street with tears" width="608" height="1080" loading="eager" decoding="async"><img src="img/shots/fudders-ngmi-3.webp" alt="The Diamond Hands Colossus boss fight" width="608" height="1080" loading="eager" decoding="async"></div>
-          <p>Play as the Fudders, a crew of lovable losers, and survive the Hype Army across a bull-market city. Three games, one universe.</p>
-          <div class="actions"><div class="stores"><a class="play" href="https://play.google.com/store/apps/details?id=com.tinytapkids.fuddersngmi" target="_blank" rel="noopener" aria-label="Get Fudders NGMI on Google Play"><svg viewBox="0 0 24 26" aria-hidden="true"><path fill="#00d7fe" d="M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z"/><path fill="#ffce00" d="m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z"/><path fill="#ff3a44" d="M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z"/><path fill="#00f076" d="M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z"/></svg><span><small>Get it on</small><strong>Google Play</strong></span></a></div><a class="small" href="privacy/fudders-ngmi/">Privacy policy</a></div>
-        </div>
-      </article>
-      <article class="card" id="ink-heroes" data-groups="ios">
-        <div class="body">
-          <div class="title-row">
-            <img class="icon" src="img/ink-heroes-icon.webp" alt="Ink Heroes app icon" width="72" height="72" loading="eager">
-            <h3>Ink Heroes</h3>
-          </div>
-          <div class="tags"><span class="tag teen">Ages 13+</span><span class="tag">Free with ads</span><span class="tag">8 heroes</span><span class="tag">300 pages</span></div>
-          <div class="shots landscape"><img src="img/shots/ink-heroes-1.webp" alt="Picking a chapter on the Ink Heroes adventure map" width="1080" height="608" loading="eager" decoding="async"><img src="img/shots/ink-heroes-2.webp" alt="A katana fight across a homework page" width="1080" height="608" loading="eager" decoding="async"><img src="img/shots/ink-heroes-3.webp" alt="A homework boss finisher" width="1080" height="608" loading="eager" decoding="async"></div>
-          <p>Sketchbook heroes vs. the ink spill! Swap between eight doodled heroes on the fly to cross 300 notebook pages, then keep going in Endless mode.</p>
-          <div class="actions"><div class="stores"><a class="play" href="https://play.google.com/store/apps/details?id=com.tinytapkids.inkheroes" target="_blank" rel="noopener" aria-label="Get Ink Heroes on Google Play"><svg viewBox="0 0 24 26" aria-hidden="true"><path fill="#00d7fe" d="M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z"/><path fill="#ffce00" d="m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z"/><path fill="#ff3a44" d="M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z"/><path fill="#00f076" d="M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z"/></svg><span><small>Get it on</small><strong>Google Play</strong></span></a><span class="play soon"><svg viewBox="0 0 24 26" aria-hidden="true"><rect x="5" y="1.5" width="14" height="23" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 21h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><small>iPhone &amp; iPad: in review</small><strong>App Store</strong></span></span></div><a class="small" href="privacy/ink-heroes/">Privacy policy</a></div>
-        </div>
-      </article>
-      <article class="card" id="stick-city-z" data-groups="">
-        <div class="body">
-          <div class="title-row">
-            <img class="icon" src="img/stick-city-z-icon.webp" alt="Stick City Z: Zombie Heroes app icon" width="72" height="72" loading="eager">
-            <h3>Stick City Z: Zombie Heroes</h3>
-          </div>
-          <div class="tags"><span class="tag teen">Ages 13+</span><span class="tag">Free with ads</span></div>
-          <div class="shots landscape"><img src="img/shots/stick-city-z-1.webp" alt="Choosing a stickman hero" width="1080" height="608" loading="eager" decoding="async"><img src="img/shots/stick-city-z-2.webp" alt="Fighting zombies in the city streets" width="1080" height="608" loading="eager" decoding="async"><img src="img/shots/stick-city-z-3.webp" alt="Driving through the horde" width="1080" height="608" loading="eager" decoding="async"></div>
-          <p>Stickman heroes vs. a zombie city: smash the horde, drive, glide and topple giants. Climb buildings, leap across rooftops and smash it with cartoon ink-splat action.</p>
-          <div class="actions"><div class="stores"><a class="play" href="https://play.google.com/store/apps/details?id=com.tinytapkids.stickcityz" target="_blank" rel="noopener" aria-label="Get Stick City Z: Zombie Heroes on Google Play"><svg viewBox="0 0 24 26" aria-hidden="true"><path fill="#00d7fe" d="M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z"/><path fill="#ffce00" d="m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z"/><path fill="#ff3a44" d="M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z"/><path fill="#00f076" d="M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z"/></svg><span><small>Get it on</small><strong>Google Play</strong></span></a></div><a class="small" href="privacy/stick-city-z/">Privacy policy</a></div>
-        </div>
-      </article>
-      <article class="card" id="doodle-derby" data-groups="ios">
-        <div class="body">
-          <div class="title-row">
-            <img class="icon" src="img/doodle-derby-icon.webp" alt="Doodle Derby: Build &amp; Battle app icon" width="72" height="72" loading="eager">
-            <h3>Doodle Derby: Build &amp; Battle</h3>
-          </div>
-          <div class="tags"><span class="tag teen">Ages 13+</span><span class="tag">Build your cart</span><span class="tag">Weekly leagues</span></div>
-          <div class="shots landscape"><img src="img/shots/doodle-derby-1.webp" alt="Building a doodle cart in the garage" width="1080" height="608" loading="eager" decoding="async"><img src="img/shots/doodle-derby-2.webp" alt="A cart fighting on its own" width="1080" height="608" loading="eager" decoding="async"><img src="img/shots/doodle-derby-3.webp" alt="Battling a cart built by another player in the Arena" width="1080" height="608" loading="eager" decoding="async"></div>
-          <p>Build a doodle cart from 96 school-supply parts, then watch it battle on its own. Bolt on wheels, weapons and gadgets, take on carts built by other players and climb the weekly leagues.</p>
-          <div class="actions"><div class="stores"><a class="play" href="https://play.google.com/store/apps/details?id=com.tinytapkids.doodlederby" target="_blank" rel="noopener" aria-label="Get Doodle Derby: Build &amp; Battle on Google Play"><svg viewBox="0 0 24 26" aria-hidden="true"><path fill="#00d7fe" d="M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z"/><path fill="#ffce00" d="m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z"/><path fill="#ff3a44" d="M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z"/><path fill="#00f076" d="M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z"/></svg><span><small>Get it on</small><strong>Google Play</strong></span></a><span class="play soon"><svg viewBox="0 0 24 26" aria-hidden="true"><rect x="5" y="1.5" width="14" height="23" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 21h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><small>iPhone &amp; iPad: in review</small><strong>App Store</strong></span></span></div><a class="small" href="privacy/doodle-derby/">Privacy policy</a></div>
-        </div>
-      </article>
-      </div>
-    </div>
-    <div class="category" id="arcade">
-      <h3 class="group-title"><span class="cat-emoji" aria-hidden="true">🚀</span>Arcade &amp; puzzle</h3>
-      <p class="cat-blurb">Quick games with one more try in them. For players aged 13 and over.</p>
-      <div class="grid">
-      <article class="card" id="brick-blast-rocket" data-groups="">
-        <div class="body">
-          <div class="title-row">
-            <img class="icon" src="img/brick-blast-rocket-icon.webp" alt="Brick Blast Rocket app icon" width="72" height="72" loading="eager">
-            <h3>Brick Blast Rocket</h3>
-          </div>
-          <div class="tags"><span class="tag teen">Ages 13+</span><span class="tag">Free with ads</span></div>
-          <div class="shots portrait"><img src="img/shots/brick-blast-rocket-1.webp" alt="Aiming and shooting at candy bricks" width="608" height="1080" loading="eager" decoding="async"><img src="img/shots/brick-blast-rocket-2.webp" alt="A wingman helping clear a level" width="608" height="1080" loading="eager" decoding="async"><img src="img/shots/brick-blast-rocket-3.webp" alt="The world map with four worlds to play" width="608" height="1080" loading="eager" decoding="async"></div>
-          <p>Aim, shoot and smash candy bricks in space! A rocket-powered brick breaker with 4 worlds, 42 levels, boss battles, Endless mode and a Daily Challenge.</p>
-          <div class="actions"><div class="stores"><a class="play" href="https://play.google.com/store/apps/details?id=com.tinytapkids.brickblast" target="_blank" rel="noopener" aria-label="Get Brick Blast Rocket on Google Play"><svg viewBox="0 0 24 26" aria-hidden="true"><path fill="#00d7fe" d="M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z"/><path fill="#ffce00" d="m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z"/><path fill="#ff3a44" d="M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z"/><path fill="#00f076" d="M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z"/></svg><span><small>Get it on</small><strong>Google Play</strong></span></a></div><a class="small" href="privacy/brick-blast-rocket/">Privacy policy</a></div>
-        </div>
-      </article>
-      <article class="card" id="orbit-bowl" data-groups="soon">
-        <div class="body">
-          <div class="title-row">
-            <img class="icon" src="img/orbit-bowl-icon.webp" alt="Orbit Bowl: Planet Merge app icon" width="72" height="72" loading="eager">
-            <h3>Orbit Bowl: Planet Merge</h3>
-          </div>
-          <div class="tags"><span class="tag status">In testing</span><span class="tag teen">Ages 13+</span><span class="tag">Free with ads</span><span class="tag">7 ways to play</span></div>
-          <div class="shots portrait"><img src="img/shots/orbit-bowl-1.webp" alt="Smiling planets piling up in a glass bowl" width="608" height="1080" loading="eager" decoding="async"><img src="img/shots/orbit-bowl-2.webp" alt="Making a black hole and a new best score" width="608" height="1080" loading="eager" decoding="async"><img src="img/shots/orbit-bowl-3.webp" alt="The Orbit Bowl home screen with all its modes" width="608" height="1080" loading="eager" decoding="async"></div>
-          <p>Drop space objects into a glass bowl and merge them, from Stardust all the way to a Black Hole. Every piece has its own gravity, so piles lean, clump and swirl.</p>
-          <div class="actions"><div class="stores"><span class="play soon" data-play-placeholder="https://play.google.com/store/apps/details?id=com.tinytapkids.gravitybowl"><svg viewBox="0 0 24 26" aria-hidden="true"><path fill="#00d7fe" d="M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z"/><path fill="#ffce00" d="m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z"/><path fill="#ff3a44" d="M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z"/><path fill="#00f076" d="M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z"/></svg><span><small>Coming soon to</small><strong>Google Play</strong></span></span></div><a class="small" href="privacy/orbit-bowl/">Privacy policy</a></div>
-        </div>
-      </article>
-      <article class="card" id="cosmo-courier" data-groups="soon">
-        <div class="body">
-          <div class="title-row">
-            <img class="icon" src="img/cosmo-courier-icon.webp" alt="Cosmo Courier: Deep Drift app icon" width="72" height="72" loading="eager">
-            <h3>Cosmo Courier: Deep Drift</h3>
-          </div>
-          <div class="tags"><span class="tag status">In testing</span><span class="tag teen">Ages 13+</span><span class="tag">Free with ads</span><span class="tag">3 space games</span></div>
-          <div class="shots portrait"><img src="img/shots/cosmo-courier-1.webp" alt="Drifting between ocean planets and asteroids" width="608" height="1080" loading="eager" decoding="async"><img src="img/shots/cosmo-courier-2.webp" alt="A perfect three-star rocket landing" width="608" height="1080" loading="eager" decoding="async"><img src="img/shots/cosmo-courier-3.webp" alt="Flying past a ringed lava planet in a meteor shower" width="608" height="1080" loading="eager" decoding="async"></div>
-          <p>Ride gravity through endless space and see how far from home you can drift. Slingshot around planets, land your rocket softly for 3 stars and deliver packages before time runs out.</p>
-          <div class="actions"><div class="stores"><span class="play soon" data-play-placeholder="https://play.google.com/store/apps/details?id=com.tinytapkids.rocketcourier"><svg viewBox="0 0 24 26" aria-hidden="true"><path fill="#00d7fe" d="M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z"/><path fill="#ffce00" d="m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z"/><path fill="#ff3a44" d="M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z"/><path fill="#00f076" d="M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z"/></svg><span><small>Coming soon to</small><strong>Google Play</strong></span></span></div><a class="small" href="privacy/cosmo-courier/">Privacy policy</a></div>
-        </div>
-      </article>
-      </div>
-    </div>
-    <div class="category" id="adventure">
-      <h3 class="group-title"><span class="cat-emoji" aria-hidden="true">🌊</span>Adventure &amp; explore</h3>
-      <p class="cat-blurb">Deep oceans and big worlds to get lost in. For players aged 13 and over.</p>
-      <div class="grid">
-      <article class="card" id="deep-glow" data-groups="ios">
-        <div class="body">
-          <div class="title-row">
-            <img class="icon" src="img/deep-glow-icon.webp" alt="Deep Glow app icon" width="72" height="72" loading="eager">
-            <h3>Deep Glow</h3>
-          </div>
-          <div class="tags"><span class="tag teen">Ages 13+</span><span class="tag">Free with ads</span><span class="tag">Leaderboards</span></div>
-          <div class="shots portrait"><img src="img/shots/deep-glow-1.webp" alt="A glowing jellyfish drifting down through sunlit water" width="608" height="1080" loading="eager" decoding="async"><img src="img/shots/deep-glow-2.webp" alt="A leviathan rising out of the dark" width="608" height="1080" loading="eager" decoding="async"><img src="img/shots/deep-glow-3.webp" alt="An anglerfish lure shining in the deep" width="608" height="1080" loading="eager" decoding="async"></div>
-          <p>Guide a glowing jellyfish into the abyss. Your light is your life: collect pearls, dodge the dark and dive deeper every time.</p>
-          <div class="actions"><div class="stores"><a class="play" href="https://play.google.com/store/apps/details?id=com.tinytapkids.deepglow" target="_blank" rel="noopener" aria-label="Get Deep Glow on Google Play"><svg viewBox="0 0 24 26" aria-hidden="true"><path fill="#00d7fe" d="M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z"/><path fill="#ffce00" d="m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z"/><path fill="#ff3a44" d="M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z"/><path fill="#00f076" d="M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z"/></svg><span><small>Get it on</small><strong>Google Play</strong></span></a><span class="play soon"><svg viewBox="0 0 24 26" aria-hidden="true"><rect x="5" y="1.5" width="14" height="23" rx="3.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M10 21h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span><small>iPhone &amp; iPad: in review</small><strong>App Store</strong></span></span></div><a class="small" href="privacy/deep-glow/">Privacy policy</a></div>
-        </div>
-      </article>
-      <article class="card" id="glowfin" data-groups="soon">
-        <div class="body">
-          <div class="title-row">
-            <img class="icon" src="img/glowfin-icon.webp" alt="Glowfin: Into the Deep app icon" width="72" height="72" loading="eager">
-            <h3>Glowfin: Into the Deep</h3>
-          </div>
-          <div class="tags"><span class="tag status">In testing</span><span class="tag teen">Ages 13+</span><span class="tag">Eat or be eaten</span><span class="tag">1,000 species</span></div>
-          <div class="shots portrait"><img src="img/shots/glowfin-1.webp" alt="A whole ocean of reefs, kelp and open sea" width="608" height="1080" loading="eager" decoding="async"><img src="img/shots/glowfin-2.webp" alt="A giant of the deep swimming past" width="608" height="1080" loading="eager" decoding="async"><img src="img/shots/glowfin-3.webp" alt="The Fishdex, with 1,000 species to find" width="608" height="1080" loading="eager" decoding="async"></div>
-          <p>Eat smaller fish, dodge bigger ones and grow from a tiny minnow into a Glow Dragon. Dive deeper into a vast ocean and fill your Fishdex with 1,000 species.</p>
-          <div class="actions"><div class="stores"><span class="play soon" data-play-placeholder="https://play.google.com/store/apps/details?id=com.tinytapkids.glowfin"><svg viewBox="0 0 24 26" aria-hidden="true"><path fill="#00d7fe" d="M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z"/><path fill="#ffce00" d="m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z"/><path fill="#ff3a44" d="M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z"/><path fill="#00f076" d="M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z"/></svg><span><small>Coming soon to</small><strong>Google Play</strong></span></span></div><a class="small" href="privacy/glowfin/">Privacy policy</a></div>
-        </div>
-      </article>
-      <article class="card" id="lanternwisp" data-groups="soon">
-        <div class="body">
-          <div class="title-row">
-            <img class="icon" src="img/lanternwisp-icon.webp" alt="Lanternwisp: The Ember Vale app icon" width="72" height="72" loading="eager">
-            <h3>Lanternwisp: The Ember Vale</h3>
-          </div>
-          <div class="tags"><span class="tag status">In testing</span><span class="tag teen">Ages 13+</span><span class="tag">Free story</span><span class="tag">Optional ads</span><span class="tag">Local co-op</span></div>
-          <div class="shots landscape"><img src="img/shots/lanternwisp-1.webp" alt="Wren promising to relight the Ember Lantern" width="1080" height="608" loading="eager" decoding="async"><img src="img/shots/lanternwisp-2.webp" alt="Riding Burr the Bramblehorn through the Hollow" width="1080" height="608" loading="eager" decoding="async"><img src="img/shots/lanternwisp-3.webp" alt="Exploring a cave full of champions and mimics" width="1080" height="608" loading="eager" decoding="async"></div>
-          <p>A story-driven action RPG. Relight the Ember Lantern, ride Burr the Bramblehorn, explore caves full of champions and mimics, and dig up buried treasure across the Vale.</p>
-          <div class="actions"><div class="stores"><span class="play soon" data-play-placeholder="https://play.google.com/store/apps/details?id=com.tinytapkids.lanternfall"><svg viewBox="0 0 24 26" aria-hidden="true"><path fill="#00d7fe" d="M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z"/><path fill="#ffce00" d="m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z"/><path fill="#ff3a44" d="M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z"/><path fill="#00f076" d="M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z"/></svg><span><small>Coming soon to</small><strong>Google Play</strong></span></span></div><a class="small" href="privacy/lanternwisp/">Privacy policy</a></div>
-        </div>
-      </article>
-      </div>
+<section class="kids" id="kids">
+  <div class="wrap">
+    <div class="ghead"><span class="age">Kids</span><div><h2>For little hands</h2><p>Big buttons, no reading needed, and you can't really lose.</p></div></div>
+    <ul class="promise"><li>No ads</li><li>No tracking</li><li>Purchases behind a grown-up check</li></ul>
+    <div class="grid">
+        <article class="card" data-soon="0">
+          <button class="open" data-game="kids-fun-games" aria-label="Kids Fun Games: trailer and screenshots">
+            <span class="art"><img src="img/key/kids-fun-games.webp" alt="" width="1024" height="500" loading="lazy"><span class="has-trailer">▶ Trailer</span></span>
+            <span class="info"><img class="ico" src="img/kids-fun-games-icon.webp" alt="" width="56" height="56" loading="lazy"><span><strong>Kids Fun Games</strong><em>13 games in one toy box.</em></span></span>
+          </button>
+          <div class="foot"><span class="chips"><span class="chip kind">Learning &amp; play</span></span><span class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=com.tinytapkids.kidsgames" target="_blank" rel="noopener" aria-label="Get Kids Fun Games on Google Play"><svg viewBox="0 0 24 26" aria-hidden="true"><path fill="#00d7fe" d="M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z"/><path fill="#ffce00" d="m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z"/><path fill="#ff3a44" d="M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z"/><path fill="#00f076" d="M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z"/></svg><span><small>Get it on</small>Google Play</span></a></span></div>
+        </article>
+        <article class="card" data-soon="0">
+          <button class="open" data-game="dino-smash-city" aria-label="Dino Smash City: trailer and screenshots">
+            <span class="art"><img src="img/key/dino-smash-city.webp" alt="" width="1024" height="500" loading="lazy"><span class="has-trailer">▶ Trailer</span></span>
+            <span class="info"><img class="ico" src="img/dino-smash-city-icon.webp" alt="" width="56" height="56" loading="lazy"><span><strong>Dino Smash City</strong><em>Go giant in a toy city!</em></span></span>
+          </button>
+          <div class="foot"><span class="chips"><span class="chip kind">Pretend play</span></span><span class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=com.tinytapkids.dinosmash" target="_blank" rel="noopener" aria-label="Get Dino Smash City on Google Play"><svg viewBox="0 0 24 26" aria-hidden="true"><path fill="#00d7fe" d="M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z"/><path fill="#ffce00" d="m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z"/><path fill="#ff3a44" d="M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z"/><path fill="#00f076" d="M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z"/></svg><span><small>Get it on</small>Google Play</span></a></span></div>
+        </article>
+        <article class="card" data-soon="0">
+          <button class="open" data-game="christmas-town-fun" aria-label="Christmas Town Fun: trailer and screenshots">
+            <span class="art"><img src="img/key/christmas-town-fun.webp" alt="" width="1024" height="500" loading="lazy"><span class="has-trailer">▶ Trailer</span></span>
+            <span class="info"><img class="ico" src="img/christmas-town-fun-icon.webp" alt="" width="56" height="56" loading="lazy"><span><strong>Christmas Town Fun</strong><em>23 cozy Christmas games in one snowy town.</em></span></span>
+          </button>
+          <div class="foot"><span class="chips"><span class="chip kind">Holiday</span><span class="chip">iPhone: in review</span></span><span class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=com.tinytapkids.christmastownfun" target="_blank" rel="noopener" aria-label="Get Christmas Town Fun on Google Play"><svg viewBox="0 0 24 26" aria-hidden="true"><path fill="#00d7fe" d="M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z"/><path fill="#ffce00" d="m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z"/><path fill="#ff3a44" d="M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z"/><path fill="#00f076" d="M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z"/></svg><span><small>Get it on</small>Google Play</span></a></span></div>
+        </article>
     </div>
   </div>
 </section>
 
 <section class="about" id="about">
-  <div class="wrap about-grid">
-    <div>
-      <p class="kicker">About us</p>
-      <h2>A tiny studio with a big toy box</h2>
-      <p class="sub">Tiny Tap Kids Studio is a small independent studio. We build every game ourselves: the art, the sounds and the code. Some games are for little hands, others are for older players, and every one of them is tested on real phones before it ships.</p>
-      <div class="values" style="margin-top:24px">
-        <div class="value"><span class="emoji" aria-hidden="true">🧸</span><div><h3>Made for little hands</h3><p>Big buttons, no reading needed and nothing punishing. In our kids' games you can't really lose.</p></div></div>
-        <div class="value"><span class="emoji" aria-hidden="true">🛡️</span><div><h3>Parents first</h3><p>Our kids' games have no ads and no tracking. Purchases and tips sit behind a grown-up check.</p></div></div>
-        <div class="value"><span class="emoji" aria-hidden="true">🎮</span><div><h3>Real games for older players</h3><p>Monsters, brick breakers and deep-sea dives for teens and grown-ups, free to play with fair ads.</p></div></div>
-      </div>
-    </div>
-    <img class="heroes-art" src="img/about-heroes.webp" alt="The eight doodled heroes of Ink Heroes, drawn on notebook paper" width="1024" height="500" loading="eager">
+  <div class="wrap row">
+    <img class="logo" src="img/logo.webp" alt="Tiny Tap Kids Studio logo" width="200" height="200" loading="lazy">
+    <div><h2>A tiny studio with a big toy box</h2><p>We're a small independent studio. We build every game ourselves, and every one is tested on real phones before it ships.</p></div>
+    <div class="contact" id="contact"><h3>Say hello</h3><p>A bug, an idea for a level, or a privacy question? Parents are always welcome.</p><a href="mailto:hello@tinytapkidsstudio.com">hello@tinytapkidsstudio.com</a></div>
   </div>
 </section>
 
-<section id="contact">
-  <div class="wrap">
-    <div class="contact-box">
-      <div>
-        <p class="kicker" style="color:#fff">Contact</p>
-        <h2>Say hello!</h2>
-        <p>Questions about a game, a bug to report, an idea for a new level or a privacy request? Email us. Parents are always welcome.</p>
-      </div>
-      <div><a class="mail" href="mailto:hello@tinytapkidsstudio.com">hello@tinytapkidsstudio.com</a></div>
-    </div>
-  </div>
-</section>
-<script src="js/games.js" defer></script>
+<dialog id="game" aria-labelledby="gname"><div class="xw"><button class="x" data-close aria-label="Close">✕</button></div><div id="gbody"></div></dialog>
+<dialog id="box" aria-label="Screenshot"><button class="x" data-close aria-label="Close">✕</button><div class="in"><img id="big" alt=""></div><button class="ar" id="pv" aria-label="Previous screenshot">‹</button><span id="cnt" aria-live="polite"></span><button class="ar" id="nx" aria-label="Next screenshot">›</button></dialog>
+<script id="games-data" type="application/json">{"stick-city-z": {"name": "Stick City Z", "desc": "Smash the horde, drive, glide and topple giants. Climb buildings, leap across rooftops and fight through the city with cartoon ink-splat action.", "trailer": "rwQmaPbDVh8", "kid": false, "size": [1280, 589], "shots": ["Smashing the zombie horde", "Zombie dogs, chargers and crows", "Toppling a giant zombie boss", "Fighting with a flamethrower", "Picking a stickman hero", "A building collapsing"], "chips": "<span class=\"chips\"><span class=\"chip kind\">Zombie brawler<\/span><span class=\"chip\">10K+ installs<\/span><span class=\"chip\">iPhone: in review<\/span><\/span>", "stores": "<span class=\"stores\"><a class=\"store\" href=\"https://play.google.com/store/apps/details?id=com.tinytapkids.stickcityz\" target=\"_blank\" rel=\"noopener\" aria-label=\"Get Stick City Z on Google Play\"><svg viewBox=\"0 0 24 26\" aria-hidden=\"true\"><path fill=\"#00d7fe\" d=\"M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z\"/><path fill=\"#ffce00\" d=\"m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z\"/><path fill=\"#ff3a44\" d=\"M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z\"/><path fill=\"#00f076\" d=\"M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z\"/><\/svg><span><small>Get it on<\/small>Google Play<\/span><\/a><\/span>", "privacy": true}, "ink-heroes": {"name": "Ink Heroes", "desc": "Swap between eight sketchbook heroes on the fly, draw your own bridges, and splat homework bosses across 300 notebook pages. Then keep going in Endless mode.", "trailer": "A3PWziRz6bU", "kid": false, "size": [1280, 589], "shots": ["Swapping heroes mid-fight", "Drawing a bridge with the pencil", "Battling a giant ink boss", "Finishing a boss with math homework", "Freezing every Inkling on the page", "Fighting on when the lights go out"], "chips": "<span class=\"chips\"><span class=\"chip kind\">Side-scroller<\/span><span class=\"chip\">10K+ installs<\/span><span class=\"chip\">iPhone: in review<\/span><\/span>", "stores": "<span class=\"stores\"><a class=\"store\" href=\"https://play.google.com/store/apps/details?id=com.tinytapkids.inkheroes\" target=\"_blank\" rel=\"noopener\" aria-label=\"Get Ink Heroes on Google Play\"><svg viewBox=\"0 0 24 26\" aria-hidden=\"true\"><path fill=\"#00d7fe\" d=\"M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z\"/><path fill=\"#ffce00\" d=\"m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z\"/><path fill=\"#ff3a44\" d=\"M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z\"/><path fill=\"#00f076\" d=\"M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z\"/><\/svg><span><small>Get it on<\/small>Google Play<\/span><\/a><\/span>", "privacy": true}, "deep-glow": {"name": "Deep Glow", "desc": "Guide a glowing jellyfish into the abyss. Collect pearls, dodge the dark and dive deeper every time, with a weekly Trench leaderboard to climb.", "trailer": "JV4EZYh9T1g", "kid": false, "size": [640, 1138], "shots": ["A jellyfish drifting through sunlit water", "A golden surge of light", "Drifting past ghostly jellyfish", "A leviathan rising out of the dark", "The burning red Trench", "The Deep Glow title screen"], "chips": "<span class=\"chips\"><span class=\"chip kind\">Ocean dive<\/span><span class=\"chip\">10K+ installs<\/span><span class=\"chip\">iPhone: in review<\/span><\/span>", "stores": "<span class=\"stores\"><a class=\"store\" href=\"https://play.google.com/store/apps/details?id=com.tinytapkids.deepglow\" target=\"_blank\" rel=\"noopener\" aria-label=\"Get Deep Glow on Google Play\"><svg viewBox=\"0 0 24 26\" aria-hidden=\"true\"><path fill=\"#00d7fe\" d=\"M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z\"/><path fill=\"#ffce00\" d=\"m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z\"/><path fill=\"#ff3a44\" d=\"M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z\"/><path fill=\"#00f076\" d=\"M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z\"/><\/svg><span><small>Get it on<\/small>Google Play<\/span><\/a><\/span>", "privacy": true}, "kaiju-rampage": {"name": "Kaiju Rampage", "desc": "Survive the army and beat giant bosses in a one-thumb monster roguelite with upgrades, new monsters and a Titan Mech to topple.", "trailer": "4Q9B-3qyJ7Q", "kid": false, "size": [640, 1391], "shots": ["A legendary ultimate attack", "A signature special move", "Smashing the army", "Four games in one", "Outrunning the kaiju", "Choosing a kaiju look"], "chips": "<span class=\"chips\"><span class=\"chip kind\">Monster roguelite<\/span><span class=\"chip\">5K+ installs<\/span><\/span>", "stores": "<span class=\"stores\"><a class=\"store\" href=\"https://play.google.com/store/apps/details?id=com.tinytapkids.kaijurampage\" target=\"_blank\" rel=\"noopener\" aria-label=\"Get Kaiju Rampage on Google Play\"><svg viewBox=\"0 0 24 26\" aria-hidden=\"true\"><path fill=\"#00d7fe\" d=\"M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z\"/><path fill=\"#ffce00\" d=\"m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z\"/><path fill=\"#ff3a44\" d=\"M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z\"/><path fill=\"#00f076\" d=\"M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z\"/><\/svg><span><small>Get it on<\/small>Google Play<\/span><\/a><\/span>", "privacy": true}, "fudders-ngmi": {"name": "Fudders NGMI", "desc": "Play as the Fudders, a crew of lovable losers, and survive the Hype Army across a bull-market city. Not financial advice.", "trailer": "c5nBzFfQjbQ", "kid": false, "size": [640, 1138], "shots": ["The hub with three games", "Growing to the moon", "Chasing the whale"], "chips": "<span class=\"chips\"><span class=\"chip kind\">Parody action<\/span><\/span>", "stores": "<span class=\"stores\"><a class=\"store\" href=\"https://play.google.com/store/apps/details?id=com.tinytapkids.fuddersngmi\" target=\"_blank\" rel=\"noopener\" aria-label=\"Get Fudders NGMI on Google Play\"><svg viewBox=\"0 0 24 26\" aria-hidden=\"true\"><path fill=\"#00d7fe\" d=\"M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z\"/><path fill=\"#ffce00\" d=\"m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z\"/><path fill=\"#ff3a44\" d=\"M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z\"/><path fill=\"#00f076\" d=\"M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z\"/><\/svg><span><small>Get it on<\/small>Google Play<\/span><\/a><\/span>", "privacy": true}, "doodle-derby": {"name": "Doodle Derby: Build & Battle", "desc": "Bolt on wheels, weapons and gadgets from a box of school supplies, take on carts built by other players and climb the weekly leagues.", "trailer": "PE3OkVoViuU", "kid": false, "size": [1280, 720], "shots": ["Building a doodle cart", "A cart fighting on its own", "Testing a cart on a practice dummy", "Tuning the wheels", "Battling a cart built by another player"], "chips": "<span class=\"chips\"><span class=\"chip kind\">Build &amp; battle<\/span><span class=\"chip\">iPhone: in review<\/span><\/span>", "stores": "<span class=\"stores\"><a class=\"store\" href=\"https://play.google.com/store/apps/details?id=com.tinytapkids.doodlederby\" target=\"_blank\" rel=\"noopener\" aria-label=\"Get Doodle Derby: Build &amp; Battle on Google Play\"><svg viewBox=\"0 0 24 26\" aria-hidden=\"true\"><path fill=\"#00d7fe\" d=\"M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z\"/><path fill=\"#ffce00\" d=\"m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z\"/><path fill=\"#ff3a44\" d=\"M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z\"/><path fill=\"#00f076\" d=\"M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z\"/><\/svg><span><small>Get it on<\/small>Google Play<\/span><\/a><\/span>", "privacy": true}, "brick-blast-rocket": {"name": "Brick Blast Rocket", "desc": "A rocket-powered brick breaker with 4 worlds, 42 levels, boss battles, Endless mode and a Daily Challenge.", "trailer": "", "kid": false, "size": [640, 1138], "shots": ["Aiming at candy bricks", "A fiery brick level", "A rainbow wall of bricks", "Backup arriving", "The rocket shop", "The world map"], "chips": "<span class=\"chips\"><span class=\"chip kind\">Brick breaker<\/span><\/span>", "stores": "<span class=\"stores\"><a class=\"store\" href=\"https://play.google.com/store/apps/details?id=com.tinytapkids.brickblast\" target=\"_blank\" rel=\"noopener\" aria-label=\"Get Brick Blast Rocket on Google Play\"><svg viewBox=\"0 0 24 26\" aria-hidden=\"true\"><path fill=\"#00d7fe\" d=\"M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z\"/><path fill=\"#ffce00\" d=\"m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z\"/><path fill=\"#ff3a44\" d=\"M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z\"/><path fill=\"#00f076\" d=\"M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z\"/><\/svg><span><small>Get it on<\/small>Google Play<\/span><\/a><\/span>", "privacy": true}, "orbit-bowl": {"name": "Orbit Bowl: Planet Merge", "desc": "Drop space objects into a glass bowl and merge them. Every piece has its own gravity, so piles lean, clump and swirl.", "trailer": "", "kid": false, "size": [640, 1138], "shots": ["Smiling planets piling up in a bowl", "Making a black hole", "Hitting the sun for bonus points", "A combo with Saturn", "The home screen with every mode", "The galaxy map"], "chips": "<span class=\"chips\"><span class=\"chip kind\">Merge puzzle<\/span><span class=\"chip soon\">In testing<\/span><\/span>", "stores": "<span class=\"stores\"><span class=\"store soon\"><svg viewBox=\"0 0 24 26\" aria-hidden=\"true\"><path fill=\"#00d7fe\" d=\"M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z\"/><path fill=\"#ffce00\" d=\"m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z\"/><path fill=\"#ff3a44\" d=\"M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z\"/><path fill=\"#00f076\" d=\"M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z\"/><\/svg><span><small>Coming soon to<\/small>Google Play<\/span><\/span><\/span>", "privacy": true}, "cosmo-courier": {"name": "Cosmo Courier: Deep Drift", "desc": "Ride gravity through endless space. Slingshot around planets, land your rocket softly for 3 stars and deliver packages before time runs out.", "trailer": "KM_WN814P7s", "kid": false, "size": [640, 1138], "shots": ["Drifting between ocean planets", "A meteor shower past a ringed planet", "A black hole and a gas giant", "Landing on the Storm Giant", "A three-star landing", "Courier Run"], "chips": "<span class=\"chips\"><span class=\"chip kind\">Space arcade<\/span><span class=\"chip soon\">In testing<\/span><\/span>", "stores": "<span class=\"stores\"><span class=\"store soon\"><svg viewBox=\"0 0 24 26\" aria-hidden=\"true\"><path fill=\"#00d7fe\" d=\"M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z\"/><path fill=\"#ffce00\" d=\"m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z\"/><path fill=\"#ff3a44\" d=\"M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z\"/><path fill=\"#00f076\" d=\"M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z\"/><\/svg><span><small>Coming soon to<\/small>Google Play<\/span><\/span><\/span>", "privacy": true}, "glowfin": {"name": "Glowfin: Into the Deep", "desc": "Eat smaller fish, dodge bigger ones and explore a vast ocean while you fill your Fishdex with 1,000 species.", "trailer": "FeZqm47DCaw", "kid": false, "size": [640, 1138], "shots": ["A whole ocean to explore", "Eating and growing", "Finding a rare fish", "A giant of the deep", "Diving into the dark", "The Fishdex"], "chips": "<span class=\"chips\"><span class=\"chip kind\">Eat &amp; grow<\/span><span class=\"chip soon\">In testing<\/span><\/span>", "stores": "<span class=\"stores\"><span class=\"store soon\"><svg viewBox=\"0 0 24 26\" aria-hidden=\"true\"><path fill=\"#00d7fe\" d=\"M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z\"/><path fill=\"#ffce00\" d=\"m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z\"/><path fill=\"#ff3a44\" d=\"M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z\"/><path fill=\"#00f076\" d=\"M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z\"/><\/svg><span><small>Coming soon to<\/small>Google Play<\/span><\/span><\/span>", "privacy": true}, "lanternwisp": {"name": "Lanternwisp: The Ember Vale", "desc": "A story-driven action RPG. Ride Burr the Bramblehorn, explore caves full of champions and mimics, and dig up buried treasure across the Vale.", "trailer": "", "kid": false, "size": [1280, 720], "shots": ["Wren and the Ember Lantern", "Riding Burr the Bramblehorn", "Fast combat", "The hollow guardian", "A cave of champions and mimics", "Digging up treasure"], "chips": "<span class=\"chips\"><span class=\"chip kind\">Story RPG<\/span><span class=\"chip soon\">In testing<\/span><\/span>", "stores": "<span class=\"stores\"><span class=\"store soon\"><svg viewBox=\"0 0 24 26\" aria-hidden=\"true\"><path fill=\"#00d7fe\" d=\"M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z\"/><path fill=\"#ffce00\" d=\"m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z\"/><path fill=\"#ff3a44\" d=\"M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z\"/><path fill=\"#00f076\" d=\"M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z\"/><\/svg><span><small>Coming soon to<\/small>Google Play<\/span><\/span><\/span>", "privacy": true}, "dino-smash-city": {"name": "Dino Smash City", "desc": "Stomp around as a friendly dino: kick, grab, go bowling, pop barrels, dress up your dinos and collect stickers.", "trailer": "7lTRLF35HMw", "kid": true, "size": [1280, 720], "shots": ["Smashing the city as a giant dino", "A Dino Park safari", "Feeding and splashing the dinos", "Ten dinos to play", "Candy Land", "Floaty jumps on the Moon"], "chips": "<span class=\"chips\"><span class=\"chip kind\">Pretend play<\/span><\/span>", "stores": "<span class=\"stores\"><a class=\"store\" href=\"https://play.google.com/store/apps/details?id=com.tinytapkids.dinosmash\" target=\"_blank\" rel=\"noopener\" aria-label=\"Get Dino Smash City on Google Play\"><svg viewBox=\"0 0 24 26\" aria-hidden=\"true\"><path fill=\"#00d7fe\" d=\"M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z\"/><path fill=\"#ffce00\" d=\"m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z\"/><path fill=\"#ff3a44\" d=\"M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z\"/><path fill=\"#00f076\" d=\"M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z\"/><\/svg><span><small>Get it on<\/small>Google Play<\/span><\/a><\/span>", "privacy": true}, "kids-fun-games": {"name": "Kids Fun Games", "desc": "Dig and build, wash things clean, drive 3D toy trains, feed the monster, build words, draw and trace. Every game is open to everyone.", "trailer": "ChgxeEUG35E", "kid": true, "size": [640, 1138], "shots": ["The home screen with 13 games", "Digging and driving in a big world", "Washing the mud away", "Building tracks and driving the train", "Feeding the hungry monster", "Counting bubbles and rubber ducks"], "chips": "<span class=\"chips\"><span class=\"chip kind\">Learning &amp; play<\/span><\/span>", "stores": "<span class=\"stores\"><a class=\"store\" href=\"https://play.google.com/store/apps/details?id=com.tinytapkids.kidsgames\" target=\"_blank\" rel=\"noopener\" aria-label=\"Get Kids Fun Games on Google Play\"><svg viewBox=\"0 0 24 26\" aria-hidden=\"true\"><path fill=\"#00d7fe\" d=\"M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z\"/><path fill=\"#ffce00\" d=\"m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z\"/><path fill=\"#ff3a44\" d=\"M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z\"/><path fill=\"#00f076\" d=\"M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z\"/><\/svg><span><small>Get it on<\/small>Google Play<\/span><\/a><\/span>", "privacy": true}, "christmas-town-fun": {"name": "Christmas Town Fun", "desc": "Sleigh rides, snowball fun, gingerbread, cookies, tree decorating and an advent calendar to open every day.", "trailer": "9rYKafOB5cM", "kid": true, "size": [1280, 589], "shots": ["Flying Santa's sleigh over Christmas Town", "A friendly snowball fight", "Lighting up the town", "Driving the Christmas train", "Building a snowman", "23 cozy Christmas games in one app"], "chips": "<span class=\"chips\"><span class=\"chip kind\">Holiday<\/span><span class=\"chip\">iPhone: in review<\/span><\/span>", "stores": "<span class=\"stores\"><a class=\"store\" href=\"https://play.google.com/store/apps/details?id=com.tinytapkids.christmastownfun\" target=\"_blank\" rel=\"noopener\" aria-label=\"Get Christmas Town Fun on Google Play\"><svg viewBox=\"0 0 24 26\" aria-hidden=\"true\"><path fill=\"#00d7fe\" d=\"M1 1.2 13.6 13 1 24.8c-.4-.3-.6-.8-.6-1.4V2.6c0-.6.2-1.1.6-1.4z\"/><path fill=\"#ffce00\" d=\"m17.8 8.9-4.2 4.1 4.2 4.1 4.8-2.7c1.4-.8 1.4-2.1 0-2.9z\"/><path fill=\"#ff3a44\" d=\"M17.8 17.1 13.6 13 1 24.8c.5.5 1.2.5 2.1.1z\"/><path fill=\"#00f076\" d=\"M17.8 8.9 3.1 1.1C2.2.6 1.5.7 1 1.2L13.6 13z\"/><\/svg><span><small>Get it on<\/small>Google Play<\/span><\/a><\/span>", "privacy": true}}</script>
+<script src="js/home.js" defer></script>
 </main>
 <footer class="site-footer">
   <div class="wrap">

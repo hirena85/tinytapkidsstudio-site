@@ -4,7 +4,7 @@ The Tiny Tap Kids Studio website: plain static HTML with no build tools, cookies
 
 | Page | File |
 |---|---|
-| Home: hero, games grid (4 live + 5 coming soon), about, contact | `index.html` |
+| Home: top games, ages 13+ by type, kids, about, contact | `index.html` |
 | Privacy hub (website + list of app policies) | `privacy/index.html` |
 | Per-app privacy policies (for the Play Console) | `privacy/<game>/index.html` |
 | Not-found page | `404.html` |
@@ -18,12 +18,14 @@ All pages are generated. Change `tools/build.py`, then run:
 ```
 python tools/build.py index  # rebuild only the home page (leaves privacy pages alone)
 python tools/build.py        # rebuild every HTML page, including privacy
-python tools/make_images.py  # only if game art changed (re-reads the game folders)
 ```
 
-Each game card on the home page shows the icon, two or three screenshots, a short description, a Google Play button (or a Coming soon label) and a link to that game's privacy page. Screenshot files live in `img/shots/`.
+Home page files: `css/home.css`, `js/home.js`, the banners in `img/key/<slug>.webp` (1024x500), icons in `img/<slug>-icon.webp` (256) and screenshots in `img/shots/<slug>-1.webp`, `-2.webp` and so on (1280 wide for landscape, 640 for portrait). Trailers are YouTube ids in `GAMES`; nothing loads from YouTube until a visitor presses play.
 
-- **When a game goes live**, change its `status` from `"testing"`/`"dev"` to `"live"` in `GAMES`. The "Coming soon" badge becomes a real Google Play button (`https://play.google.com/store/apps/details?id=<package>`), and the card moves to "Out now".
+- **When a game goes live**, change its `status` from `"testing"` to `"live"` in `GAMES`. The "Coming soon" label becomes a real Google Play button.
+- **When Apple approves a game**, change `ios="review"` to `ios="live"`. An App Store button appears.
+- **Groups**: `TOP` is the showcase, `TYPES` and `KIDS` are the sections. Every game must be in exactly one of `TYPES` or `KIDS`.
+- **Links to share**: `/#kids`, `/#action`, `/#arcade`, `/#adventure`, `/#soon`, or a game such as `/#ink-heroes`.
 - **New privacy policy** (e.g. Ink Heroes): add it to `POLICY_SOURCES`. Any email address or `*.github.io` link in the source is swapped automatically for `CONTACT` / the domain.
 - **Contact email**: `CONTACT` at the top of `tools/build.py`. It is a placeholder (`hello@tinytapkidsstudio.com`) until you set up step 3 below.
 

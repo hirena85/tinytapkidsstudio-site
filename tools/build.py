@@ -6,10 +6,13 @@ Edit the settings below, then re-run. Everything is plain static HTML in this fo
 - CONTACT: the public email shown on the site and in every privacy policy.
 - GAMES: one entry per game. When a game goes live on Google Play, change its status to "live".
   The Play link is built from the package name, so nothing else needs to change.
+- TOP, TYPES, KIDS: which games are in the showcase and which group each game is in.
+  Layout is css/home.css and js/home.js. Privacy pages use css/site.css.
 - POLICY_SOURCES: the existing per-app privacy policies that get republished under /privacy/<slug>/.
   Any other email address or *.github.io link inside them is replaced with CONTACT / the domain.
 """
 import html
+import json
 import os
 import re
 
@@ -26,109 +29,101 @@ YEAR = 2026
 PLAY = "https://play.google.com/store/apps/details?id={}"
 APP_STORE = "https://apps.apple.com/app/id{}"
 
-# status: live | review | testing | dev     audience: kids | teen | None
-# ios: "review" while Apple is reviewing it, "live" once it is on the App Store (leave out otherwise).
-#      ios_id is the App Store Connect app number; the App Store link is built from it.
-# shots: number of WebP screenshots in img/shots/<slug>-N.webp (0 if none yet).
-# Privacy page wording is maintained by hand under /privacy/<slug>/; do not
-# regenerate those files from this script unless a policy itself has changed.
+# status: live | testing     ios: "review" while Apple is reviewing it, "live" once it is on the App Store
+# installs: public Google Play number, shown on the top games.     trailer: YouTube video id ("" if none yet)
+# shots: alt text for img/shots/<slug>-1.webp, -2.webp and so on.  Banner: img/key/<slug>.webp (1024x500)
+# Privacy page wording is maintained by hand under /privacy/<slug>/; do not regenerate those files from here.
 GAMES = [
-    dict(slug="kaiju-rampage", name="Kaiju Rampage", pkg="com.tinytapkids.kaijurampage", status="live", audience="teen",
-         tags=["Free with ads", "Optional purchases"],
-         desc="Stomp the city, survive the army and beat giant bosses. Become the kaiju! A one-thumb monster roguelite with upgrades, new monsters and a Titan Mech to topple.",
-         shots=3, shot_orient="portrait",
-         shot_alts=["Becoming the kaiju and stomping the city", "Fighting a giant boss", "Smashing the army in the city streets"]),
-    dict(slug="brick-blast-rocket", name="Brick Blast Rocket", pkg="com.tinytapkids.brickblast", status="live", audience="teen",
-         tags=["Free with ads"],
-         desc="Aim, shoot and smash candy bricks in space! A rocket-powered brick breaker with 4 worlds, 42 levels, boss battles, Endless mode and a Daily Challenge.",
-         shots=3, shot_orient="portrait",
-         shot_alts=["Aiming and shooting at candy bricks", "A wingman helping clear a level", "The world map with four worlds to play"]),
-    dict(slug="kids-fun-games", name="Kids Fun Games", pkg="com.tinytapkids.kidsgames", status="live", audience="kids",
-         tags=["No ads", "Optional contribution"],
-         desc="13 fun games in one app for little ones: dig and build, wash things clean, play with 3D toy trains, feed the monster, splash in a bubble bath, build words, fill a UFO sticker book, draw and trace. Every game is open to everyone.",
-         shots=3, shot_orient="portrait",
-         shot_alts=["The Kids Fun Games home screen, with every game unlocked",
-                    "Dig and Build, a 3D sandbox for little kids",
-                    "Driving 3D toy trains"]),
-    dict(slug="dino-smash-city", name="Dino Smash City", pkg="com.tinytapkids.dinosmash", status="live", audience="kids",
-         tags=["No ads"],
-         desc="Go GIANT! Stomp around a toy city as a friendly dino: kick, grab, go bowling, pop barrels, dress up your dinos and collect stickers.",
-         shots=3, shot_orient="landscape",
-         shot_alts=["Kicking a stack of crates as a T. rex", "Going giant in the toy city", "Dressing up the dinos"]),
-    dict(slug="christmas-town-fun", name="Christmas Town Fun", pkg="com.tinytapkids.christmastownfun", status="live", audience="kids",
-         tags=["No ads", "Advent calendar"],
-         desc="23 cozy Christmas games for kids in one snowy town: sleigh rides, snowball fun, gingerbread, cookies, tree decorating and an advent calendar to open every day.",
-         shots=3, shot_orient="landscape",
-         shot_alts=["Christmas Town Fun title art", "Riding Santa's sleigh over a snowy town", "More than 20 holiday games in one town"]),
-    dict(slug="deep-glow", name="Deep Glow", pkg="com.tinytapkids.deepglow", status="live", audience="teen",
-         ios="review", ios_id="6845865799",
-         tags=["Free with ads", "Leaderboards"],
-         desc="Guide a glowing jellyfish into the abyss. Your light is your life: collect pearls, dodge the dark and dive deeper every time.",
-         shots=3, shot_orient="portrait",
-         shot_alts=["A glowing jellyfish drifting down through sunlit water", "A leviathan rising out of the dark", "An anglerfish lure shining in the deep"]),
-    dict(slug="fudders-ngmi", name="Fudders NGMI", pkg="com.tinytapkids.fuddersngmi", status="live", audience="teen",
-         tags=["Free with ads", "3 games, 1 universe"],
-         desc="Play as the Fudders, a crew of lovable losers, and survive the Hype Army across a bull-market city. Three games, one universe.",
-         shots=3, shot_orient="portrait",
-         shot_alts=["The Fudders hub with Crybaby ready to play", "Crybaby flooding the street with tears", "The Diamond Hands Colossus boss fight"]),
-    dict(slug="ink-heroes", name="Ink Heroes", pkg="com.tinytapkids.inkheroes", status="live", audience="teen",
+    dict(slug="stick-city-z", name="Stick City Z", pkg="com.tinytapkids.stickcityz", status="live",
+         ios="review", ios_id="6848963757",
+         genre="Zombie brawler", installs="10K+", trailer="rwQmaPbDVh8",
+         line="Stickman heroes vs. a zombie city.",
+         desc="Smash the horde, drive, glide and topple giants. Climb buildings, leap across rooftops and fight through the city with cartoon ink-splat action.",
+         shot_size=(1280, 589), shots=["Smashing the zombie horde", "Zombie dogs, chargers and crows", "Toppling a giant zombie boss", "Fighting with a flamethrower", "Picking a stickman hero", "A building collapsing"]),
+    dict(slug="ink-heroes", name="Ink Heroes", pkg="com.tinytapkids.inkheroes", status="live",
          ios="review", ios_id="6836121402",
-         tags=["Free with ads", "8 heroes", "300 pages"],
-         desc="Sketchbook heroes vs. the ink spill! Swap between eight doodled heroes on the fly to cross 300 notebook pages, then keep going in Endless mode.",
-         shots=3, shot_orient="landscape",
-         shot_alts=["Picking a chapter on the Ink Heroes adventure map", "A katana fight across a homework page", "A homework boss finisher"]),
-    dict(slug="stick-city-z", name="Stick City Z: Zombie Heroes", pkg="com.tinytapkids.stickcityz", status="live", audience="teen",
-         tags=["Free with ads"],
-         desc="Stickman heroes vs. a zombie city: smash the horde, drive, glide and topple giants. Climb buildings, leap across rooftops and smash it with cartoon ink-splat action.",
-         shots=3, shot_orient="landscape",
-         shot_alts=["Choosing a stickman hero", "Fighting zombies in the city streets", "Driving through the horde"]),
-    dict(slug="lanternwisp", name="Lanternwisp: The Ember Vale", pkg="com.tinytapkids.lanternfall", status="testing", audience="teen",
-         tags=["Free story", "Optional ads", "Local co-op"],
-         desc="A story-driven action RPG. Relight the Ember Lantern, ride Burr the Bramblehorn, explore caves full of champions and mimics, and dig up buried treasure across the Vale.",
-         shots=3, shot_orient="landscape",
-         shot_alts=["Wren promising to relight the Ember Lantern", "Riding Burr the Bramblehorn through the Hollow", "Exploring a cave full of champions and mimics"]),
-    dict(slug="doodle-derby", name="Doodle Derby: Build & Battle", pkg="com.tinytapkids.doodlederby", status="live", audience="teen",
+         genre="Side-scroller", installs="10K+", trailer="A3PWziRz6bU",
+         line="Eight doodled heroes against the ink spill.",
+         desc="Swap between eight sketchbook heroes on the fly, draw your own bridges, and splat homework bosses across 300 notebook pages. Then keep going in Endless mode.",
+         shot_size=(1280, 589), shots=["Swapping heroes mid-fight", "Drawing a bridge with the pencil", "Battling a giant ink boss", "Finishing a boss with math homework", "Freezing every Inkling on the page", "Fighting on when the lights go out"]),
+    dict(slug="deep-glow", name="Deep Glow", pkg="com.tinytapkids.deepglow", status="live",
+         ios="review", ios_id="6845865799",
+         genre="Ocean dive", installs="10K+", trailer="JV4EZYh9T1g",
+         line="Your light is your life. How deep can you go?",
+         desc="Guide a glowing jellyfish into the abyss. Collect pearls, dodge the dark and dive deeper every time, with a weekly Trench leaderboard to climb.",
+         shot_size=(640, 1138), shots=["A jellyfish drifting through sunlit water", "A golden surge of light", "Drifting past ghostly jellyfish", "A leviathan rising out of the dark", "The burning red Trench", "The Deep Glow title screen"]),
+    dict(slug="kaiju-rampage", name="Kaiju Rampage", pkg="com.tinytapkids.kaijurampage", status="live",
+         genre="Monster roguelite", installs="5K+", trailer="4Q9B-3qyJ7Q",
+         line="Become the kaiju. Stomp the city.",
+         desc="Survive the army and beat giant bosses in a one-thumb monster roguelite with upgrades, new monsters and a Titan Mech to topple.",
+         shot_size=(640, 1391), shots=["A legendary ultimate attack", "A signature special move", "Smashing the army", "Four games in one", "Outrunning the kaiju", "Choosing a kaiju look"]),
+    dict(slug="fudders-ngmi", name="Fudders NGMI", pkg="com.tinytapkids.fuddersngmi", status="live",
+         genre="Parody action", installs="1K+", trailer="c5nBzFfQjbQ",
+         line="Three crypto parody games in one.",
+         desc="Play as the Fudders, a crew of lovable losers, and survive the Hype Army across a bull-market city. Not financial advice.",
+         shot_size=(640, 1138), shots=["The hub with three games", "Growing to the moon", "Chasing the whale"]),
+    dict(slug="doodle-derby", name="Doodle Derby: Build & Battle", pkg="com.tinytapkids.doodlederby", status="live",
          ios="review", ios_id="6847634413",
-         tags=["Build your cart", "Weekly leagues"],
-         desc="Build a doodle cart from 96 school-supply parts, then watch it battle on its own. Bolt on wheels, weapons and gadgets, take on carts built by other players and climb the weekly leagues.",
-         shots=3, shot_orient="landscape",
-         shot_alts=["Building a doodle cart in the garage", "A cart fighting on its own", "Battling a cart built by another player in the Arena"]),
-    dict(slug="glowfin", name="Glowfin: Into the Deep", pkg="com.tinytapkids.glowfin", status="testing", audience="teen",
-         tags=["Eat or be eaten", "1,000 species"],
-         desc="Eat smaller fish, dodge bigger ones and grow from a tiny minnow into a Glow Dragon. Dive deeper into a vast ocean and fill your Fishdex with 1,000 species.",
-         shots=3, shot_orient="portrait",
-         shot_alts=["A whole ocean of reefs, kelp and open sea", "A giant of the deep swimming past", "The Fishdex, with 1,000 species to find"]),
-    dict(slug="orbit-bowl", name="Orbit Bowl: Planet Merge", pkg="com.tinytapkids.gravitybowl", status="testing", audience="teen",
-         tags=["Free with ads", "7 ways to play"],
-         desc="Drop space objects into a glass bowl and merge them, from Stardust all the way to a Black Hole. Every piece has its own gravity, so piles lean, clump and swirl.",
-         shots=3, shot_orient="portrait",
-         shot_alts=["Smiling planets piling up in a glass bowl", "Making a black hole and a new best score", "The Orbit Bowl home screen with all its modes"]),
-    dict(slug="cosmo-courier", name="Cosmo Courier: Deep Drift", pkg="com.tinytapkids.rocketcourier", status="testing", audience="teen",
-         tags=["Free with ads", "3 space games"],
-         desc="Ride gravity through endless space and see how far from home you can drift. Slingshot around planets, land your rocket softly for 3 stars and deliver packages before time runs out.",
-         shots=3, shot_orient="portrait",
-         shot_alts=["Drifting between ocean planets and asteroids", "A perfect three-star rocket landing", "Flying past a ringed lava planet in a meteor shower"]),
+         genre="Build & battle", installs="1K+", trailer="PE3OkVoViuU",
+         line="Build a doodle cart, then watch it fight.",
+         desc="Bolt on wheels, weapons and gadgets from a box of school supplies, take on carts built by other players and climb the weekly leagues.",
+         shot_size=(1280, 720), shots=["Building a doodle cart", "A cart fighting on its own", "Testing a cart on a practice dummy", "Tuning the wheels", "Battling a cart built by another player"]),
+    dict(slug="brick-blast-rocket", name="Brick Blast Rocket", pkg="com.tinytapkids.brickblast", status="live",
+         genre="Brick breaker", installs="", trailer="",
+         line="Aim, shoot and smash candy bricks in space.",
+         desc="A rocket-powered brick breaker with 4 worlds, 42 levels, boss battles, Endless mode and a Daily Challenge.",
+         shot_size=(640, 1138), shots=["Aiming at candy bricks", "A fiery brick level", "A rainbow wall of bricks", "Backup arriving", "The rocket shop", "The world map"]),
+    dict(slug="orbit-bowl", name="Orbit Bowl: Planet Merge", pkg="com.tinytapkids.gravitybowl", status="testing",
+         genre="Merge puzzle", installs="", trailer="",
+         line="Merge planets until you make a black hole.",
+         desc="Drop space objects into a glass bowl and merge them. Every piece has its own gravity, so piles lean, clump and swirl.",
+         shot_size=(640, 1138), shots=["Smiling planets piling up in a bowl", "Making a black hole", "Hitting the sun for bonus points", "A combo with Saturn", "The home screen with every mode", "The galaxy map"]),
+    dict(slug="cosmo-courier", name="Cosmo Courier: Deep Drift", pkg="com.tinytapkids.rocketcourier", status="testing",
+         genre="Space arcade", installs="", trailer="KM_WN814P7s",
+         line="How far from home can you drift?",
+         desc="Ride gravity through endless space. Slingshot around planets, land your rocket softly for 3 stars and deliver packages before time runs out.",
+         shot_size=(640, 1138), shots=["Drifting between ocean planets", "A meteor shower past a ringed planet", "A black hole and a gas giant", "Landing on the Storm Giant", "A three-star landing", "Courier Run"]),
+    dict(slug="glowfin", name="Glowfin: Into the Deep", pkg="com.tinytapkids.glowfin", status="testing",
+         genre="Eat & grow", installs="", trailer="FeZqm47DCaw",
+         line="Start as a minnow. Become a Glow Dragon.",
+         desc="Eat smaller fish, dodge bigger ones and explore a vast ocean while you fill your Fishdex with 1,000 species.",
+         shot_size=(640, 1138), shots=["A whole ocean to explore", "Eating and growing", "Finding a rare fish", "A giant of the deep", "Diving into the dark", "The Fishdex"]),
+    dict(slug="lanternwisp", name="Lanternwisp: The Ember Vale", pkg="com.tinytapkids.lanternfall", status="testing",
+         genre="Story RPG", installs="", trailer="",
+         line="Relight the Ember Lantern.",
+         desc="A story-driven action RPG. Ride Burr the Bramblehorn, explore caves full of champions and mimics, and dig up buried treasure across the Vale.",
+         shot_size=(1280, 720), shots=["Wren and the Ember Lantern", "Riding Burr the Bramblehorn", "Fast combat", "The hollow guardian", "A cave of champions and mimics", "Digging up treasure"]),
+    dict(slug="dino-smash-city", name="Dino Smash City", pkg="com.tinytapkids.dinosmash", status="live",
+         genre="Pretend play", installs="100+", trailer="7lTRLF35HMw",
+         line="Go giant in a toy city!",
+         desc="Stomp around as a friendly dino: kick, grab, go bowling, pop barrels, dress up your dinos and collect stickers.",
+         shot_size=(1280, 720), shots=["Smashing the city as a giant dino", "A Dino Park safari", "Feeding and splashing the dinos", "Ten dinos to play", "Candy Land", "Floaty jumps on the Moon"]),
+    dict(slug="kids-fun-games", name="Kids Fun Games", pkg="com.tinytapkids.kidsgames", status="live",
+         genre="Learning & play", installs="100+", trailer="ChgxeEUG35E",
+         line="13 games in one toy box.",
+         desc="Dig and build, wash things clean, drive 3D toy trains, feed the monster, build words, draw and trace. Every game is open to everyone.",
+         shot_size=(640, 1138), shots=["The home screen with 13 games", "Digging and driving in a big world", "Washing the mud away", "Building tracks and driving the train", "Feeding the hungry monster", "Counting bubbles and rubber ducks"]),
+    dict(slug="christmas-town-fun", name="Christmas Town Fun", pkg="com.tinytapkids.christmastownfun", status="live",
+         ios="review", ios_id="6835686301",
+         genre="Holiday", installs="500+", trailer="9rYKafOB5cM",
+         line="23 cozy Christmas games in one snowy town.",
+         desc="Sleigh rides, snowball fun, gingerbread, cookies, tree decorating and an advent calendar to open every day.",
+         shot_size=(1280, 589), shots=["Flying Santa's sleigh over Christmas Town", "A friendly snowball fight", "Lighting up the town", "Driving the Christmas train", "Building a snowman", "23 cozy Christmas games in one app"]),
 ]
 
-# Tabs on the home page. Every game belongs to exactly one category and shows in this order
-# (live games first reads best). id is also the link: tinytapkidsstudio.com/#kids
-CATEGORIES = [
-    dict(id="kids", tab="For kids", title="For little kids", emoji="🧸",
-         blurb="Made for young children. No ads, no tracking, and any purchase sits behind a parent check.",
-         games=["dino-smash-city", "christmas-town-fun", "kids-fun-games"]),
-    dict(id="action", tab="Action", title="Action & battle", emoji="💥",
-         blurb="Giant monsters, zombies and doodled heroes. For players aged 13 and over.",
-         games=["kaiju-rampage", "fudders-ngmi", "ink-heroes", "stick-city-z", "doodle-derby"]),
-    dict(id="arcade", tab="Arcade", title="Arcade & puzzle", emoji="🚀",
-         blurb="Quick games with one more try in them. For players aged 13 and over.",
+# The four games in the big showcase at the top (most installed on Google Play first).
+TOP = ["stick-city-z", "ink-heroes", "deep-glow", "kaiju-rampage"]
+
+# Every game sits in exactly one group. The id is also a link: tinytapkidsstudio.com/#arcade
+TYPES = [
+    dict(id="action", title="Action & battle", blurb="Zombies, giant monsters and doodled heroes.",
+         games=["stick-city-z", "kaiju-rampage", "ink-heroes", "fudders-ngmi", "doodle-derby"]),
+    dict(id="arcade", title="Arcade & puzzle", blurb="Quick to start, hard to put down.",
          games=["brick-blast-rocket", "orbit-bowl", "cosmo-courier"]),
-    dict(id="adventure", tab="Adventure", title="Adventure & explore", emoji="🌊",
-         blurb="Deep oceans and big worlds to get lost in. For players aged 13 and over.",
+    dict(id="adventure", title="Ocean & adventure", blurb="Deep water and big worlds to get lost in.",
          games=["deep-glow", "glowfin", "lanternwisp"]),
 ]
-
-STATUS_LABEL = {"review": "In review", "testing": "In testing", "dev": "In development"}
-AUDIENCE_LABEL = {"kids": ("For kids", "kids"), "teen": ("Ages 13+", "teen")}
+KIDS = ["kids-fun-games", "dino-smash-city", "christmas-town-fun"]
 
 # Existing per-app policies (relative to the GPlay Games folder) -> republished at /privacy/<slug>/
 POLICY_SOURCES = {
@@ -151,7 +146,7 @@ def esc(s):
     return html.escape(s, quote=True)
 
 
-def page(title, desc, body, depth=0, canonical=""):
+def page(title, desc, body, depth=0, canonical="", css="site.css", head_extra=""):
     root = "../" * depth
     return f"""<!doctype html>
 <html lang="en">
@@ -170,7 +165,7 @@ def page(title, desc, body, depth=0, canonical=""):
 <meta name="theme-color" content="#0b1030">
 <link rel="icon" type="image/png" sizes="32x32" href="{root}favicon-32.png">
 <link rel="apple-touch-icon" href="{root}favicon-180.png">
-<link rel="stylesheet" href="{root}css/site.css">
+<link rel="stylesheet" href="{root}css/{css}">{head_extra}
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -178,8 +173,9 @@ def page(title, desc, body, depth=0, canonical=""):
   <div class="wrap">
     <a class="brand" href="{root or './'}"><img src="{root}favicon-180.png" alt="" width="40" height="40">{STUDIO}</a>
     <nav class="nav" aria-label="Main">
-      <a href="{root}#games">Games</a>
-      <a href="{root}#about">About</a>
+      <a href="{root}#top">Top games</a>
+      <a href="{root}#older">Ages 13+</a>
+      <a href="{root}#kids">Kids</a>
       <a href="{root}privacy/">Privacy</a>
       <a href="{root}#contact">Contact</a>
     </nav>
@@ -205,32 +201,6 @@ def page(title, desc, body, depth=0, canonical=""):
 """
 
 
-def play_button(g):
-    if g["status"] == "live":
-        return (f'<a class="play" href="{PLAY.format(g["pkg"])}" target="_blank" rel="noopener" '
-                f'aria-label="Get {esc(g["name"])} on Google Play">{PLAY_SVG}'
-                f'<span><small>Get it on</small><strong>Google Play</strong></span></a>')
-    # PLACEHOLDER: when this game is live, set its status to "live" in GAMES; the link becomes
-    # https://play.google.com/store/apps/details?id=<pkg>
-    return (f'<span class="play soon" data-play-placeholder="{PLAY.format(g["pkg"])}">{PLAY_SVG}'
-            f'<span><small>Coming soon to</small><strong>Google Play</strong></span></span>')
-
-
-PHONE_SVG = ('<svg viewBox="0 0 24 26" aria-hidden="true"><rect x="5" y="1.5" width="14" height="23" rx="3.5" fill="none" '
-             'stroke="currentColor" stroke-width="2"/><path d="M10 21h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>')
-
-
-def ios_button(g):
-    if g.get("ios") == "live":
-        return (f'<a class="play" href="{APP_STORE.format(g["ios_id"])}" target="_blank" rel="noopener" '
-                f'aria-label="Download {esc(g["name"])} on the App Store">{PHONE_SVG}'
-                f'<span><small>Download on the</small><strong>App Store</strong></span></a>')
-    if g.get("ios") == "review":
-        return (f'<span class="play soon">{PHONE_SVG}'
-                f'<span><small>iPhone &amp; iPad: in review</small><strong>App Store</strong></span></span>')
-    return ""
-
-
 # Slugs that already have a /privacy/<slug>/ page. Keep this in sync with
 # the files on disk; do not use it to rewrite those pages.
 PRIVACY_PAGES = {
@@ -241,145 +211,121 @@ PRIVACY_PAGES = {
 }
 
 
-def shots_html(g):
-    n = int(g.get("shots") or 0)
-    if n <= 0:
-        return ""
-    orient = g.get("shot_orient") or "landscape"
-    w, h = (608, 1080) if orient == "portrait" else (1080, 608)
-    alts = list(g.get("shot_alts") or [])
-    imgs = []
-    for i in range(1, n + 1):
-        alt = alts[i - 1] if i - 1 < len(alts) else f"{g['name']} screenshot {i}"
-        imgs.append(
-            f'<img src="img/shots/{g["slug"]}-{i}.webp" alt="{esc(alt)}" '
-            f'width="{w}" height="{h}" loading="eager" decoding="async">'
-        )
-    return f'          <div class="shots {orient}">{"".join(imgs)}</div>\n'
+PHONE_SVG = ('<svg viewBox="0 0 24 26" aria-hidden="true"><rect x="5" y="1.5" width="14" height="23" rx="3.5" fill="none" '
+             'stroke="currentColor" stroke-width="2"/><path d="M10 21h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>')
+BY_SLUG = {g["slug"]: g for g in GAMES}
 
 
-def card(g):
-    tags = []
+def store_buttons(g):
+    if g["status"] == "live":
+        out = (f'<a class="store" href="{PLAY.format(g["pkg"])}" target="_blank" rel="noopener" '
+               f'aria-label="Get {esc(g["name"])} on Google Play">{PLAY_SVG}<span><small>Get it on</small>Google Play</span></a>')
+    else:
+        out = f'<span class="store soon">{PLAY_SVG}<span><small>Coming soon to</small>Google Play</span></span>'
+    if g.get("ios") == "live":
+        out += (f'<a class="store" href="{APP_STORE.format(g["ios_id"])}" target="_blank" rel="noopener" '
+                f'aria-label="Download {esc(g["name"])} on the App Store">{PHONE_SVG}<span><small>Download on the</small>App Store</span></a>')
+    return f'<span class="stores">{out}</span>'
+
+
+def chips(g):
+    out = [f'<span class="chip kind">{esc(g["genre"])}</span>']
     if g["status"] != "live":
-        tags.append(f'<span class="tag status">{STATUS_LABEL[g["status"]]}</span>')
-    if g["audience"]:
-        label, cls = AUDIENCE_LABEL[g["audience"]]
-        tags.append(f'<span class="tag {cls}">{label}</span>')
-    tags += [f'<span class="tag">{esc(t)}</span>' for t in g["tags"]]
-    policy = (f'<a class="small" href="privacy/{g["slug"]}/">Privacy policy</a>'
-              if g["slug"] in PRIVACY_PAGES else '<span class="small">Privacy policy at launch</span>')
-    banner = ""
-    if not g.get("shots"):
-        banner = (
-            f'        <img class="banner" src="img/{g["slug"]}-banner.webp" '
-            f'alt="{esc(g["name"])} artwork" width="1024" height="500" loading="eager">\n'
-        )
-    groups = ([] if not g.get("ios") else ["ios"]) + ([] if g["status"] == "live" else ["soon"])
-    return f"""      <article class="card" id="{g['slug']}" data-groups="{' '.join(groups)}">
-{banner}        <div class="body">
-          <div class="title-row">
-            <img class="icon" src="img/{g['slug']}-icon.webp" alt="{esc(g['name'])} app icon" width="72" height="72" loading="eager">
-            <h3>{esc(g['name'])}</h3>
-          </div>
-          <div class="tags">{''.join(tags)}</div>
-{shots_html(g)}          <p>{esc(g['desc'])}</p>
-          <div class="actions"><div class="stores">{play_button(g)}{ios_button(g)}</div>{policy}</div>
-        </div>
-      </article>"""
+        out.append('<span class="chip soon">In testing</span>')
+    if g["slug"] in TOP and g["installs"]:
+        out.append(f'<span class="chip">{g["installs"]} installs</span>')
+    if g.get("ios") == "review":
+        out.append('<span class="chip">iPhone: in review</span>')
+    return f'<span class="chips">{"".join(out)}</span>'
+
+
+def card(slug):
+    g = BY_SLUG[slug]
+    trailer = '<span class="has-trailer">▶ Trailer</span>' if g["trailer"] else ""
+    return f"""        <article class="card" data-soon="{int(g['status'] != 'live')}">
+          <button class="open" data-game="{slug}" aria-label="{esc(g['name'])}: trailer and screenshots">
+            <span class="art"><img src="img/key/{slug}.webp" alt="" width="1024" height="500" loading="lazy">{trailer}</span>
+            <span class="info"><img class="ico" src="img/{slug}-icon.webp" alt="" width="56" height="56" loading="lazy"><span><strong>{esc(g['name'])}</strong><em>{esc(g['line'])}</em></span></span>
+          </button>
+          <div class="foot">{chips(g)}{store_buttons(g)}</div>
+        </article>"""
 
 
 def build_index():
-    live = [g for g in GAMES if g["status"] == "live"]
-    soon = [g for g in GAMES if g["status"] != "live"]
-    ios = [g for g in GAMES if g.get("ios")]
-    by_slug = {g["slug"]: g for g in GAMES}
-    placed = [s for c in CATEGORIES for s in c["games"]]
-    assert sorted(placed) == sorted(by_slug), "every game must be in exactly one category"
-    tabs = [("all", "All games", len(GAMES))]
-    tabs += [(c["id"], c["tab"], len(c["games"])) for c in CATEGORIES]
-    tabs += [(i, t, len(gs)) for i, t, gs in (("ios", "iPhone & iPad", ios), ("soon", "Coming soon", soon)) if gs]
-    # Plain links, so they still jump to a category without JavaScript. js/games.js turns them into filters.
-    tab_html = "\n".join(
-        f'      <a class="tab" href="#{i if i not in ("all", "ios", "soon") else "games"}" data-tab="{i}"'
-        f'{" aria-current=" + chr(34) + "true" + chr(34) if i == "all" else ""}>{esc(t)} <b>{n}</b></a>'
-        for i, t, n in tabs)
-    sections = "\n".join(f"""    <div class="category" id="{c['id']}">
-      <h3 class="group-title"><span class="cat-emoji" aria-hidden="true">{c['emoji']}</span>{esc(c['title'])}</h3>
-      <p class="cat-blurb">{esc(c['blurb'])}</p>
+    placed = [s for t in TYPES for s in t["games"]] + KIDS
+    assert sorted(placed) == sorted(BY_SLUG), "every game must be in exactly one group"
+    slides = "\n".join(f"""        <div class="slide" data-i="{i}"{' hidden' if i else ''}>
+          <img class="key" src="img/key/{s}.webp" alt="{esc(BY_SLUG[s]['name'])} artwork" width="1024" height="500"{' loading="lazy"' if i else ''}>
+          <div class="cap"><div><h2>{esc(BY_SLUG[s]['name'])}</h2><p>{esc(BY_SLUG[s]['line'])}</p>{chips(BY_SLUG[s])}</div>
+          <div class="btns"><button class="btn yellow" data-game="{s}" data-play="1" aria-label="Watch the {esc(BY_SLUG[s]['name'])} trailer">▶ Watch trailer</button>{store_buttons(BY_SLUG[s])}</div></div>
+        </div>""" for i, s in enumerate(TOP))
+    thumbs = "\n".join(f'        <button class="thumb" data-i="{i}" aria-pressed="{"false" if i else "true"}">'
+                       f'<img src="img/{s}-icon.webp" alt="" width="64" height="64"><span>{esc(BY_SLUG[s]["name"])}</span></button>'
+                       for i, s in enumerate(TOP))
+    tabs = "\n".join(f'      <button class="tab" data-f="{i}" aria-pressed="{"true" if i == "all" else "false"}">{esc(t)}</button>'
+                     for i, t in [("all", "All types")] + [(t["id"], t["title"]) for t in TYPES] + [("soon", "Coming soon")])
+    types = "\n".join(f"""    <section class="type" data-type="{t['id']}" id="{t['id']}">
+      <h3>{esc(t['title'])}</h3>
+      <p>{esc(t['blurb'])}</p>
       <div class="grid">
-{chr(10).join(card(by_slug[s]) for s in c['games'])}
+{chr(10).join(card(s) for s in t['games'])}
       </div>
-    </div>""" for c in CATEGORIES)
-    body = f"""<section class="hero">
+    </section>""" for t in TYPES)
+    # What the game window needs, read by js/home.js.
+    data = {g["slug"]: dict(name=g["name"], desc=g["desc"], trailer=g["trailer"], kid=g["slug"] in KIDS, size=g["shot_size"], shots=g["shots"],
+                            chips=chips(g), stores=store_buttons(g), privacy=g["slug"] in PRIVACY_PAGES) for g in GAMES}
+    body = f"""<section class="hero" id="top">
   <div class="wrap">
-    <div>
-      <p class="kicker" style="color:var(--yellow)">Indie game studio</p>
-      <h1>Small taps.<br><span>Big adventures.</span></h1>
-      <p class="lead">{STUDIO} makes bright, friendly mobile games for Android, with iPhone and iPad on the way: gentle play boxes for little kids, and action games for older players.</p>
-      <div class="cta">
-        <a class="btn btn-yellow" href="#games">See our games</a>
-        <a class="btn btn-ghost" href="privacy/">For parents</a>
+    <h1>Small taps. <span>Big adventures.</span></h1>
+    <p class="lead">Mobile games from a tiny independent studio. These are the four people play most.</p>
+    <div class="stage" id="games">
+      <div>
+{slides}
       </div>
-      <div class="hero-stats">
-        <div><b>{len(live)}</b><span>On Google Play</span></div>
-        <div><b>{len(soon)}</b><span>Coming soon</span></div>
+      <div class="thumbs" role="group" aria-label="Top games">
+{thumbs}
       </div>
     </div>
-    <img class="hero-logo" src="img/logo.webp" alt="Tiny Tap Kids Studio logo" width="640" height="640">
   </div>
 </section>
 
-<section id="games">
+<section class="group older" id="older">
   <div class="wrap">
-    <div class="section-head">
-      <div>
-        <p class="kicker">Our games</p>
-        <h2>Find your next game</h2>
-        <p class="sub">Pick a category. Every card says who the game is made for and where you can get it.</p>
-      </div>
+    <div class="ghead"><span class="age">13+</span><div><h2>For teens and grown-ups</h2><p>Free to play. Tap any game for its trailer and screenshots.</p></div></div>
+    <div class="tabs" role="group" aria-label="Game type">
+{tabs}
     </div>
+{types}
+  </div>
+</section>
 
-    <nav class="tabs" aria-label="Game categories">
-{tab_html}
-    </nav>
-    <p class="tab-note" id="tab-note" role="status"></p>
-
-{sections}
+<section class="kids" id="kids">
+  <div class="wrap">
+    <div class="ghead"><span class="age">Kids</span><div><h2>For little hands</h2><p>Big buttons, no reading needed, and you can't really lose.</p></div></div>
+    <ul class="promise"><li>No ads</li><li>No tracking</li><li>Purchases behind a grown-up check</li></ul>
+    <div class="grid">
+{chr(10).join(card(s) for s in KIDS)}
+    </div>
   </div>
 </section>
 
 <section class="about" id="about">
-  <div class="wrap about-grid">
-    <div>
-      <p class="kicker">About us</p>
-      <h2>A tiny studio with a big toy box</h2>
-      <p class="sub">{STUDIO} is a small independent studio. We build every game ourselves: the art, the sounds and the code. Some games are for little hands, others are for older players, and every one of them is tested on real phones before it ships.</p>
-      <div class="values" style="margin-top:24px">
-        <div class="value"><span class="emoji" aria-hidden="true">🧸</span><div><h3>Made for little hands</h3><p>Big buttons, no reading needed and nothing punishing. In our kids' games you can't really lose.</p></div></div>
-        <div class="value"><span class="emoji" aria-hidden="true">🛡️</span><div><h3>Parents first</h3><p>Our kids' games have no ads and no tracking. Purchases and tips sit behind a grown-up check.</p></div></div>
-        <div class="value"><span class="emoji" aria-hidden="true">🎮</span><div><h3>Real games for older players</h3><p>Monsters, brick breakers and deep-sea dives for teens and grown-ups, free to play with fair ads.</p></div></div>
-      </div>
-    </div>
-    <img class="heroes-art" src="img/about-heroes.webp" alt="The eight doodled heroes of Ink Heroes, drawn on notebook paper" width="1024" height="500" loading="eager">
+  <div class="wrap row">
+    <img class="logo" src="img/logo.webp" alt="{STUDIO} logo" width="200" height="200" loading="lazy">
+    <div><h2>A tiny studio with a big toy box</h2><p>We're a small independent studio. We build every game ourselves, and every one is tested on real phones before it ships.</p></div>
+    <div class="contact" id="contact"><h3>Say hello</h3><p>A bug, an idea for a level, or a privacy question? Parents are always welcome.</p><a href="mailto:{CONTACT}">{CONTACT}</a></div>
   </div>
 </section>
 
-<section id="contact">
-  <div class="wrap">
-    <div class="contact-box">
-      <div>
-        <p class="kicker" style="color:#fff">Contact</p>
-        <h2>Say hello!</h2>
-        <p>Questions about a game, a bug to report, an idea for a new level or a privacy request? Email us. Parents are always welcome.</p>
-      </div>
-      <div><a class="mail" href="mailto:{CONTACT}">{CONTACT}</a></div>
-    </div>
-  </div>
-</section>
-<script src="js/games.js" defer></script>"""
-    return page(f"{STUDIO}: kid-friendly mobile games",
-                f"{STUDIO} makes bright, friendly mobile games: Kids Fun Games, Dino Smash City, Kaiju Rampage, Brick Blast Rocket, Ink Heroes, Stick City Z and more.",
-                body)
+<dialog id="game" aria-labelledby="gname"><div class="xw"><button class="x" data-close aria-label="Close">✕</button></div><div id="gbody"></div></dialog>
+<dialog id="box" aria-label="Screenshot"><button class="x" data-close aria-label="Close">✕</button><div class="in"><img id="big" alt=""></div><button class="ar" id="pv" aria-label="Previous screenshot">‹</button><span id="cnt" aria-live="polite"></span><button class="ar" id="nx" aria-label="Next screenshot">›</button></dialog>
+<script id="games-data" type="application/json">{json.dumps(data, ensure_ascii=False).replace("</", "<" + chr(92) + "/")}</script>
+<script src="js/home.js" defer></script>"""
+    names = [BY_SLUG[s]["name"] for s in TOP] + ["Kids Fun Games", "Dino Smash City"]
+    return page(f"{STUDIO}: mobile games for kids, teens and grown-ups",
+                f"Mobile games from {STUDIO}: {', '.join(names)} and more. Watch the trailers and get them on Google Play.",
+                body, css="home.css",
+                head_extra='\n<link rel="preload" href="fonts/RussoOne-Regular.ttf" as="font" type="font/ttf" crossorigin>')
 
 
 # ---------- privacy policies ----------
@@ -495,7 +441,7 @@ def build_policies():
     body = f"""<article class="doc">
   <p class="kicker">For parents and players</p>
   <h1>Privacy at {STUDIO}</h1>
-  <p class="meta">Effective date: November 14, 2026 · Contact: <a href="mailto:{CONTACT}">{CONTACT}</a></p>
+  <p class="meta">Effective date: December 20, 2026 · Contact: <a href="mailto:{CONTACT}">{CONTACT}</a></p>
 
   <p>We make games, not profiles. Most of our games keep everything they save on your device, and our games for children collect no personal information at all. Each app has its own privacy policy below, because each one does slightly different things (for example, some general-audience games show ads from Google AdMob).</p>
 
@@ -509,8 +455,9 @@ def build_policies():
   <p>Kids Fun Games, Dino Smash City and Christmas Town Fun are made for young children and follow the Google Play Families Policy. They have no ads, no analytics, no accounts and no tracking, and they do not collect personal information from anyone. Optional purchases or tips are processed by Google Play and sit behind a parent check that young children cannot complete.</p>
 
   <h2>This website</h2>
-  <p>This website ({DOMAIN}) is a simple information page. It does not use cookies, analytics, ads, tracking pixels, embedded videos or social media widgets, and it has no forms or accounts. Like every website, the hosting provider that serves these pages may keep standard technical logs (such as IP address, browser type and the page requested) for security and to keep the site running. We do not use those logs to identify visitors.</p>
+  <p>This website ({DOMAIN}) is a simple information page. It does not use its own cookies, analytics, ads, tracking pixels or social media widgets, and it has no forms or accounts. Like every website, the hosting provider that serves these pages may keep standard technical logs (such as IP address, browser type and the page requested) for security and to keep the site running. We do not use those logs to identify visitors.</p>
   <p>The "Get it on Google Play" buttons are ordinary links. When you follow one, you leave this site and Google's own privacy policy applies.</p>
+  <p>Our game trailers are hosted on YouTube. Nothing is loaded from YouTube until you press "Play trailer" or "Watch trailer". When you do, the video plays in YouTube's privacy-enhanced mode, YouTube receives technical information such as your IP address and may store data on your device, and <a href="https://policies.google.com/privacy">Google's privacy policy</a> applies.</p>
 
   <h2>Children's privacy</h2>
   <p>We do not knowingly collect personal information from children. If you believe a child has sent us personal information, for example by email, contact us and we will delete it.</p>
