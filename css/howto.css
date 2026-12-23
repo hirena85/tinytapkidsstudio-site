@@ -1,0 +1,36 @@
+/* How-to-play pages. Loaded after home.css, which has the colors, header and fonts. */
+.howto{padding:36px 0 64px}
+.howto .wrap{max-width:860px}
+.intro{display:flex;align-items:center;gap:20px}
+.intro img{border-radius:22px;flex:none}
+.intro h1{font-size:clamp(30px,5vw,46px)}
+.intro .lead{margin:8px 0 0}
+.jump{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 0}
+.jump a{color:var(--txt);text-decoration:none;font-weight:700;font-size:15px;border:2px solid var(--line);border-radius:12px;padding:9px 14px}
+.jump a:hover{border-color:var(--yellow)}
+.howto section{padding-top:52px;scroll-margin-top:24px}
+.howto h2{font-size:clamp(26px,4vw,34px);color:var(--yellow);margin-bottom:12px}
+.howto h3{font-size:21px;margin:28px 0 6px}
+.howto p{margin:10px 0}
+.howto li{margin:8px 0}
+.howto ul,.howto ol{padding-left:22px;margin:10px 0}
+.howto section a{color:#9dbcff}
+.shot{width:100%;border-radius:14px;border:1px solid var(--line);margin:18px 0}
+.scroll{overflow-x:auto}
+.howto table{border-collapse:collapse;margin:14px 0;min-width:min(100%,420px)}
+.howto th,.howto td{border:1px solid var(--line);padding:9px 16px;text-align:left}
+.howto th{background:var(--navy2)}
+.pair{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:24px;align-items:center;margin:20px 0}
+.pair h3{margin-top:0}
+.pair .shot{margin:0}
+.howto details{border-bottom:1px solid var(--line);padding:6px 0}
+.howto summary{cursor:pointer;font-weight:700;padding:10px 0}
+.howto-foot{border-top:1px solid var(--line);padding:24px 0;color:var(--mut);font-size:15px}
+.howto-foot a{color:var(--txt)}
+@media (max-width:700px){
+  .howto .wrap{padding:0 16px}
+  .howto th,.howto td{padding:9px 10px}
+  .howto table{width:100%}
+  .pair{grid-template-columns:1fr;gap:10px}
+  .intro img{width:68px;height:68px;border-radius:16px}
+}
