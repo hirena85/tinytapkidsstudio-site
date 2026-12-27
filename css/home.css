@@ -38,6 +38,7 @@ section.type{padding-top:40px;scroll-margin-top:50px}.type h3{font-size:26px}sec
 .has-trailer{position:absolute;right:10px;bottom:10px;background:rgba(5,8,28,.86);color:#fff;font-size:13px;font-weight:700;border-radius:8px;padding:4px 9px}
 .info{display:flex;gap:12px;padding:14px 16px 10px;align-items:center}.ico{width:56px;height:56px;border-radius:13px;flex:none}.info strong{display:block;font-size:18px;line-height:1.2}.info em{font-style:normal;color:var(--mut);font-size:15px;line-height:1.35;display:block;margin-top:3px}
 .foot{margin-top:auto;padding:0 16px 16px;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.community{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:48px;padding:26px;background:var(--navy2);border:1px solid var(--line);border-radius:20px;scroll-margin-top:80px}.community h3{font-size:26px}.community p{margin:6px 0 0;color:var(--mut)}.community .btn{display:inline-flex;align-items:center;text-decoration:none}
 /* kids: its own bright world */
 .kids{--txt:#17304f;--mut:#3f5b78;--line:#cfe6f5;--navy2:#fff;background:linear-gradient(#8fdcff,#d9f5ff 55%,#fff6d6);color:var(--txt);padding:72px 0 80px}
 .kids .age{background:var(--yellow);color:#17304f}.kids .card:hover{border-color:#ff8a1f}.kids .chip{background:#e3f3ff;color:#17304f}.kids .chip.kind{background:#d7f5df;color:#0d5a33}

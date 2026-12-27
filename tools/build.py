@@ -24,6 +24,8 @@ DOMAIN = "tinytapkidsstudio.com"
 STUDIO = "Tiny Tap Kids Studio"
 # Public contact address. Placeholder until the studio mailbox/forwarding exists (see README.md).
 CONTACT = "hello@tinytapkidsstudio.com"
+# Never-expiring invite to the studio Discord. Discord is 13+, so link it only from the 13+ section, never from kids pages.
+DISCORD = "https://discord.gg/BdrPuJ66Pu"
 YEAR = 2026
 
 PLAY = "https://play.google.com/store/apps/details?id={}"
@@ -296,6 +298,7 @@ def build_index():
 {tabs}
     </div>
 {types}
+    <div class="community" id="discord"><div><h3>Join our Discord</h3><p>Get game news, find a clan, and share bugs and ideas. Discord is for ages 13 and up.</p></div><a class="btn yellow" href="{DISCORD}" rel="noopener">Join the Discord</a></div>
   </div>
 </section>
 
